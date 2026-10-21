@@ -7,7 +7,6 @@ addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % src/ (for paths.m
 pth = paths();   % data, model runs, output folders; sets the MATLAB path
 saveFolder = fullfile(pth.data, 'interim');
 saveFolder_ts = pth.figures;
-if ~exist(fullfile(pth.figures, 'extra'), 'dir'), mkdir(fullfile(pth.figures, 'extra')); end
 
 %% Load data
 % (Ameralik_mean_daily.mat was loaded here but never used; dropped)
@@ -236,10 +235,6 @@ legendStrings = [      arrayfun(@(d) sprintf('%d m', d), target_depths, 'Uniform
 legend(axAll(end), [hDepth', hObs, hModel1], legendStrings, 'Location', 'best', 'Box', false, 'NumColumns', 2);
 
 %% SAVE FIGURE
-% saveas(fig, fullfile(saveFolder_ts, ['Timeseries_comparison_T_S' savename '.png']));
-% saveas(fig, fullfile(saveFolder_ts, ['Timeseries_comparison_T_S' savename '.pdf']));% Save PNG with controlled resolution
-exportgraphics(fig, fullfile(saveFolder_ts, 'extra', ...   % not in the paper
-    ['Timeseries_comparison_T_S' savename '.pdf']));
 t.Padding = 'compact';
 t.TileSpacing = 'compact';
 % Save PDF tightly cropped to the figure area
