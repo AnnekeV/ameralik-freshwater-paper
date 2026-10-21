@@ -1,3 +1,9 @@
+% fig05_ts_timeseries.m  -  Fig. 5: temperature and salinity time series at fixed depths, model vs AM5
+%   Author:  Anneke Vries  |  last worked on: 2026-10-21
+%   Aim:     reproduce the observed seasonal cycle of T and S at AM5 with very high mixing (Kb = 1e-3)
+%   In:      models/ameralik_combined_Kb1e-03_C01e+05.mat, data/interim/Ameralik_AM5.mat
+%   Out:     reports/figures/fig05_ts_timeseries.pdf
+%
 % This is the script for Figure 5 in the manuscript comparing temperature
 % and salinity between obs and model timeseries.
 

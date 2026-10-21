@@ -1,6 +1,14 @@
 %PREP03_FJORD_PROFILES_AM5  AM5 CTD record -> depth x time matrices of T, S and density.
 %   run('src/preprocessing/prep03_fjord_profiles_am5.m')
 %
+%   Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+%                 glacial fjord revealed by observations paired with a
+%                 reduced-physics model. JGR: Oceans (submitted).
+%   Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+%   Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+%                 Sea Research; Utrecht University (IMAU)
+%   Last worked on: 2025-11-27 (open_Ameralik_AM5_ctd.m)
+%
 %   Why this file exists: every model-observation comparison in the paper, and the
 %   model's initial state (mean winter profile), use the AM5 observations in one
 %   struct on a 1-m depth grid: potential temperature, salinity, potential density.

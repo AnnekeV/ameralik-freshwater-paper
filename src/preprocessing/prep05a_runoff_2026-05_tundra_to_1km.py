@@ -1,5 +1,13 @@
 """prep05a_runoff_2026-05_tundra_to_1km.py  -  RACMO tundra runoff 5.5 km -> 1 km grid
 
+Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+              glacial fjord revealed by observations paired with a
+              reduced-physics model. JGR: Oceans (submitted).
+Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+              Sea Research; Utrecht University (IMAU)
+Last worked on: 2026-05-26 (reproject_runoff.py)
+
 Why this file exists: RACMO2.3p2 gives tundra (ice-free land) runoff on its native 5.5 km
     grid, while the ice-sheet and ice-cap runoff and the Ameralik catchment masks are on
     the 1 km downscaling grid. This puts tundra runoff on the 1 km grid, masking to

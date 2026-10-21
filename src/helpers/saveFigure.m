@@ -1,4 +1,15 @@
 function saveFigure(fig, filename, width, height, dpi)
+%SAVEFIGURE  (Ameralik paper helper)
+%   Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+%                 glacial fjord revealed by observations paired with a
+%                 reduced-physics model. JGR: Oceans (submitted).
+%   Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+%   Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+%                 Sea Research; Utrecht University (IMAU)
+%   Last worked on: 2025-11-26
+%   Aim:   save a figure at a set size and resolution
+%   In -> Out: figure, file name, size -> file
+%
 % saveFigure Save a figure with specified size, resolution, and output format
 %
 %   saveFigure(fig, filename, width, height, dpi)

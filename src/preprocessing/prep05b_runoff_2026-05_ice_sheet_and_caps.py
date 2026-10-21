@@ -1,5 +1,13 @@
 """prep05b_runoff_2026-05_ice_sheet_and_caps.py  -  yearly 1 km RACMO files -> GrIS and GIC runoff
 
+Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+              glacial fjord revealed by observations paired with a
+              reduced-physics model. JGR: Oceans (submitted).
+Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+              Sea Research; Utrecht University (IMAU)
+Last worked on: 2026-05-26 (prepare_gris_gic_runoff.py)
+
 Why this file exists: the downscaled 1 km RACMO2.3p2 runoff comes as one file per year and
     covers all ice. This joins the years and splits the runoff into the ice sheet (GrIS)
     and the peripheral glaciers / ice caps (GIC), so prep05c can sum each over its part of

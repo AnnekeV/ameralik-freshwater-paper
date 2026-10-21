@@ -1,3 +1,10 @@
+% fig06_figS2_S4_density.m  -  Fig. 6 and Figs. S2-S4: density sections, observations vs model
+%   Author:  Anneke Vries  |  last worked on: 2026-06-08
+%   Aim:     reproduce observed density structure at AM5, deep (0-700 m) and upper 50 m, for Kb = 1e-4 and 1e-3
+%   In:      models/ameralik_combined_Kb1e-0{3,4}_C01e+05.mat, data/interim/Ameralik_AM5.mat
+%   Out:     fig06_density_deep_Kb1e-03.pdf (finished by hand in Illustrator for the paper),
+%            figS2_density_50m_Kb1e-03.pdf, figS3_density_50m_Kb1e-04.pdf, figS4_density_deep_Kb1e-04.pdf
+%
 % This script makes a surfer plot of density comparin observation adn
 % modelling 
 % Figure 5 and Figure 6 in the manuscript

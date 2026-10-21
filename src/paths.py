@@ -1,5 +1,13 @@
 """Locations of data, model runs and outputs for the Python figure scripts.
 
+Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+              glacial fjord revealed by observations paired with a
+              reduced-physics model. JGR: Oceans (submitted).
+Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+              Sea Research; Utrecht University (IMAU)
+Last worked on: 2026-10-21
+
 Same rules as src/paths.m. The data folder is the first of these that exists:
   1. environment variable AMERALIK_DATA (folder with external/, interim/, processed/)
   2. <repo>/data

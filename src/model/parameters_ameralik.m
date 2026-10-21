@@ -1,4 +1,22 @@
 function p = parameters_ameralik
+%PARAMETERS_AMERALIK  FjordRPM parameters for Ameralik (geometry and mixing).
+%   p = parameters_ameralik()
+%
+%   Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+%                 glacial fjord revealed by observations paired with a
+%                 reduced-physics model. JGR: Oceans (submitted).
+%   Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+%   Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+%                 Sea Research; Utrecht University (IMAU)
+%   Last worked on: 2026-01-21
+%
+%   Aim:   one place for the fjord-specific settings: width 5.5 km, length 75 km,
+%          depth 700 m, sill at 110 m; K0 = 5e-3, Ri0 = 0.7, air-sea coefficient
+%          30 W m-2 degC-1. Kb and C0 are overwritten per run by the sweep.
+%   In:    FjordRPM default_parameters
+%   Out:   struct p
+%   See also: DEFAULT_PARAMETERS, RUN_AMERALIK_SWEEP
+%
 p = default_parameters;
 
 % DEFAULT_PARAMETERS Loads default parameters for FjordRPM.

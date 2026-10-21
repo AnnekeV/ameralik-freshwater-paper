@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# fig10_conceptual.py  -  Fig. 10: conceptual seasonal cycle (joins four hand-drawn panels)
+#   Author:  Anneke Vries  |  last worked on: 2026-07-16
+#   Aim:     put panels Q1-Q4 in a 2x2 grid, keeping them as vector graphics
+#   In:      data/external/conceptual_panels/Q1.pdf ... Q4.pdf (run from that folder)
+#   Out:     Q1-Q4_grid.pdf (the Makefile moves it to reports/figures/fig10_conceptual.pdf)
 """
 combine_grid.py
 Combines Q1.pdf, Q2.pdf, Q3.pdf, Q4.pdf into a 2x2 grid on a single page.

@@ -1,6 +1,14 @@
 %PREP00_RUNOFF_USED_IN_RUNS  Recover the monthly runoff that the paper's model runs used.
 %   run('src/preprocessing/prep00_runoff_used_in_runs.m')
 %
+%   Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+%                 glacial fjord revealed by observations paired with a
+%                 reduced-physics model. JGR: Oceans (submitted).
+%   Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+%   Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+%                 Sea Research; Utrecht University (IMAU)
+%   Last worked on: 2026-10-21
+%
 %   Why this file exists: the model runs (2026-05-19) were forced with RACMO runoff
 %   CSVs made on 2025-11-14. Those CSVs were overwritten on 2026-05-26 with a newer
 %   RACMO version, so the input of the runs no longer existed. The runs themselves

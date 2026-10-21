@@ -1,4 +1,15 @@
 function b = compute_budget2(s, p, z_bnd, Sref)
+%COMPUTE_BUDGET  (Ameralik paper helper)
+%   Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+%                 glacial fjord revealed by observations paired with a
+%                 reduced-physics model. JGR: Oceans (submitted).
+%   Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+%   Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+%                 Sea Research; Utrecht University (IMAU)
+%   Last worked on: 2026-01-05
+%   Aim:   freshwater, salt and heat budget of a depth box: river, shelf, vertical (mixing / convection) terms
+%   In -> Out: model output s, p, box depths, Sref -> struct b (m3/s)
+%
 %% compute_budget: builds freshwater, salt, heat budget terms into structure b
 % Inputs:
 %   s      - structure with ocean state variables (S, T, QVsurf, etc.)

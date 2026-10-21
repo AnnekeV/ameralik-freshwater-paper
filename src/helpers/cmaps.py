@@ -1,3 +1,13 @@
+"""cmaps.py  -  colour scheme for the Python figures (same as colors_ameralik.m)
+
+Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+              glacial fjord revealed by observations paired with a
+              reduced-physics model. JGR: Oceans (submitted).
+Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+              Sea Research; Utrecht University (IMAU)
+Last worked on: 2025-11-14
+"""
 import seaborn as sns
 
 

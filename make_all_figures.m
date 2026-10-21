@@ -1,9 +1,24 @@
-%MAKE_ALL_FIGURES  Make every MATLAB figure of the paper, in paper order.
-%   Run from MATLAB:   run('make_all_figures.m')
-%   or from a shell:   make figures-matlab
-%   Needs the model runs in models/ and the data in data/ (see README.md).
-%   Output: reports/figures/fig04_... to figS7_... (names = printed figure numbers).
-%   The Python figures (Fig. 3, 10, S1) are made by `make figures-python`.
+%MAKE_ALL_FIGURES  Make all MATLAB figures of the paper, in paper order.
+%   run('make_all_figures.m')        (or from a shell: make figures-matlab)
+%
+%   Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+%                 glacial fjord revealed by observations paired with a
+%                 reduced-physics model. JGR: Oceans (submitted).
+%   Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+%   Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+%                 Sea Research; Utrecht University (IMAU)
+%   Last worked on: 2026-10-21
+%
+%   Aim:   one command that remakes every model-based figure (Figs. 4-9, S2-S7),
+%          each script in its own workspace so no figure depends on another.
+%   In:    models/ameralik_combined_*.mat (model runs), data/interim/Ameralik_AM5.mat
+%          (set AMERALIK_MODELS / AMERALIK_FIGURES for another runoff version, see Makefile)
+%   Out:   reports/figures/fig04_... to figS7_... (file name = printed figure number)
+%
+%   Assumptions:  model runs and data as archived on Zenodo (see README.md).
+%   Dependencies: MATLAB R2025b, GSW-TEOS10 3.06, FjordRPM tag ameralik-paper-v1
+%                 (external/fjordrpm), all found by src/paths.m.
+%   See also: PATHS, src/figures/, Makefile (Python figures: make figures-python)
 
 here = fileparts(mfilename('fullpath'));
 figDir = fullfile(here, 'src', 'figures');

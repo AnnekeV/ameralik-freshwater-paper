@@ -1,3 +1,32 @@
+%RUN_AMERALIK_SWEEP  Run FjordRPM for Ameralik 2018-2019 for six mixing / shelf-exchange settings.
+%   run('src/model/run_ameralik_sweep.m')     (or: make model)
+%
+%   Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+%                 glacial fjord revealed by observations paired with a
+%                 reduced-physics model. JGR: Oceans (submitted).
+%   Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+%   Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+%                 Sea Research; Utrecht University (IMAU)
+%   Last worked on: 2026-05-19 (the runs in models/ were made with this version)
+%
+%   Aim:   simulate the seasonal cycle of T, S and freshwater in Ameralik, testing
+%          vertical background mixing Kb = 1e-5, 1e-4, 1e-3 m2/s and
+%          shelf-exchange efficiency C0 = 1e4, 1e5 s.
+%   In:    data/interim/CTDs/*.csv        GF3 shelf profiles (boundary forcing)
+%          data/interim/Ameralik_AM5.mat  AM5 winter-mean profile (initial state)
+%          data/processed/runoff_2025-11/racmo_ameralik_total_runoff_2018_2019.csv  runoff (m3/s),
+%              or runoff_2026-05/ per source with AMERALIK_RUNOFF=2026-05
+%          data/external/DMI/425000.csv   Nuuk 2-m air temperature (degC, hourly)
+%   Out:   models/ameralik_combined_Kb<Kb>_C0<C0>.mat with s (daily output),
+%          p (parameters), t, f_run (forcing as used), a (initial layers)
+%
+%   Assumptions:  layers 2 m (0-50 m), 5 m (50-110 m), 10 m (110-700 m);
+%                 time step 0.005 d; output daily; river water T = 0 degC, S = 0;
+%                 runoff interpolated linearly from monthly values to the
+%                 hourly air-temperature times.
+%   Dependencies: FjordRPM (external/fjordrpm, tag ameralik-paper-v1), GSW 3.06.
+%   See also: PARAMETERS_AMERALIK, RUN_MODEL, CALCULATEDENSITY
+%
 %% =========================================================
 %  PARAMETER SWEEP: FjordRPM Ameralik simulations
 %  Loops over Kb (vertical mixing) and C0 (shelf exchange)

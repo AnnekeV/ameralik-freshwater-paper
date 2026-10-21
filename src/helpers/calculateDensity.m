@@ -1,4 +1,15 @@
 function [rho_theta, theta] = calculateDensity(Spractical, Tpotential)
+%CALCULATEDENSITY  (Ameralik paper helper)
+%   Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+%                 glacial fjord revealed by observations paired with a
+%                 reduced-physics model. JGR: Oceans (submitted).
+%   Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+%   Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+%                 Sea Research; Utrecht University (IMAU)
+%   Last worked on: 2025-11-28
+%   Aim:   potential density from practical salinity and potential temperature (TEOS-10, p = 0, 64N 51W)
+%   In -> Out: S (practical), theta (degC) -> rho_theta (kg/m3), theta
+%
 % CALCULATEDENSITY Compute potential density and potential temperature
 % assumes p=0, lon=-51, lat=64
 %

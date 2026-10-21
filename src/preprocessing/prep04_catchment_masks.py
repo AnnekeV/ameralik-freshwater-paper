@@ -1,5 +1,13 @@
 """prep04_catchment_masks.py  -  catchment outlines -> which 1 km RACMO cells drain into Ameralik
 
+Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+              glacial fjord revealed by observations paired with a
+              reduced-physics model. JGR: Oceans (submitted).
+Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+              Sea Research; Utrecht University (IMAU)
+Last worked on: 2025-11-13 (convert_ameralik_catchment_from_shp_to_netcdf.py)
+
 Why this file exists: runoff is computed per 1 km RACMO grid cell. To get the runoff into
     Ameralik, each cell must be assigned to the ice sheet (GrIS), ice-cap (GIC) or tundra
     part of the Ameralik catchment. The catchment outlines were drawn in QGIS (QGreenland,

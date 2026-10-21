@@ -1,6 +1,10 @@
-% Fig. 4: freshwater content per depth range, model (Kb = 1e-4, 1e-3; C0 = 1e5) vs AM5.
-% (The plotting function used to be at the top of this file, which made MATLAB treat the
-%  file as a function file; it is now a local function at the end. Code unchanged.)
+% fig04_fw_content.m  -  Fig. 4: freshwater content per depth range, model vs AM5
+%   Author:  Anneke Vries  |  last worked on: 2026-06-08
+%   Aim:     reproduce observed FW content (0-50, 50-200, 200-500 m) at AM5 with the model (Kb = 1e-4, 1e-3)
+%   In:      models/ameralik_combined_Kb1e-0{3,4}_C01e+05.mat, data/interim/Ameralik_AM5.mat
+%   Out:     reports/figures/fig04_fw_content.pdf
+%   (The plotting function used to be at the top of this file, which made MATLAB treat it as a
+%    function file; it is now a local function at the end. Code unchanged.)
 
 addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % src/ (for paths.m)
 pth = paths();   % data, model runs, output folders; sets the MATLAB path

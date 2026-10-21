@@ -1,3 +1,9 @@
+% fig09_skill_metrics.m  -  Fig. 9: model skill (correlation, RMSE, bias) for FW content per depth range
+%   Author:  Anneke Vries  |  last worked on: 2026-10-21
+%   Aim:     compare how well five mixing / shelf-exchange settings reproduce observed FW content at AM5
+%   In:      5 model runs in models/ (all except Kb1e-05_C01e+04), data/interim/Ameralik_AM5.mat
+%   Out:     reports/figures/fig09_skill_metrics.pdf
+%
 %% =========================================================
 %  MAIN SCRIPT
 %  Loads data, computes FW timeseries, statistics, and plots

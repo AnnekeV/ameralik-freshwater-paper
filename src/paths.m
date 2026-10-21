@@ -1,5 +1,22 @@
 function p = paths()
-%PATHS  Locations of data, model runs and outputs, and set the MATLAB path.
+%PATHS  Where data, model runs and outputs are; puts helpers, FjordRPM and GSW on the path.
+%   pth = paths()
+%
+%   Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+%                 glacial fjord revealed by observations paired with a
+%                 reduced-physics model. JGR: Oceans (submitted).
+%   Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+%   Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+%                 Sea Research; Utrecht University (IMAU)
+%   Last worked on: 2026-10-21
+%
+%   Aim:   no script contains a machine-specific path. Data: $AMERALIK_DATA, else <repo>/data.
+%          Model runs: $AMERALIK_MODELS, else <repo>/models. Figures: $AMERALIK_FIGURES,
+%          else <repo>/reports/figures. GSW: $GSW_DIR, else <repo>/external/gsw, else
+%          ~/Documents/gsw_matlab_v3_06_16.
+%   Out:   struct with repo, data, models, figures, checks; stops with a message saying
+%          where to get anything that is missing. Never calls savepath.
+%
 %   p = paths() returns a struct with fields
 %     repo     repository root
 %     data     data folder (external/, interim/, processed/)

@@ -1,3 +1,9 @@
+% figS6_figS7_summer_profiles.m  -  Figs. S6, S7: T and S profiles in summer 2018 / 2019 (set SUMMER_YEAR)
+%   Author:  Anneke Vries  |  last worked on: 2026-10-21
+%   Aim:     show when the surface at AM5 becomes fresher than the shelf, observed and modelled
+%   In:      models/ameralik_combined_Kb1e-0{3,4}_C01e+05.mat, data/interim/Ameralik_AM5.mat (+ GF3 shelf profile in the run)
+%   Out:     reports/figures/figS6_summer_profiles_2018.png, figS7_summer_profiles_2019.png
+%
 % This script imports multiple simulations and compares CTD profiles 
 % for different, either with shelf profiles or with observations
 % Fig S1  in manuscript currently showing upper layer ctd profiles for

@@ -1,14 +1,11 @@
-"""Fig. 3: forcing of the model (shelf salinity and temperature at GF3,
-air temperature at Nuuk, RACMO runoff), 2018-2019.
-
-Converted from fjord_modelling_ameralik/notebooks/exploration/fig_forcing.ipynb:
-the code cells that make the figure, unchanged except for file paths
-(now from src/paths.py) and the removed plt.show(). Cell 1 (project-root
-search) and the exploratory cells after the figure were dropped.
-
-Run from anywhere:  python src/figures/fig03_forcing.py
-Output:             reports/figures/fig03_forcing.png
-"""
+# fig03_forcing.py  -  Fig. 3: model forcing 2018-2019
+#   Author:  Anneke Vries  |  last worked on: 2026-10-21
+#   Aim:     show the forcing: shelf salinity and temperature at GF3, air temperature at Nuuk, RACMO runoff
+#   In:      data/interim/CTDs/GF3_2018_2019.nc, data/external/DMI/425000.csv,
+#            data/processed/runoff_2026-05/racmo_ameralik_*_runoff_2015_2020.csv
+#   Out:     reports/figures/fig03_forcing.png  (run: make figures-python, which sets MPLBACKEND=Agg)
+#   Converted from fjord_modelling_ameralik/notebooks/exploration/fig_forcing.ipynb: the cells that make
+#   the figure, code unchanged except for file paths and the removed plt.show().
 
 # --- notebook cell 0 ---
 import matplotlib.pyplot as plt

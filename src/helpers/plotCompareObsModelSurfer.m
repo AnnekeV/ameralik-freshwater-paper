@@ -1,4 +1,15 @@
 function fig = plotCompareObsModelSurfer(Ameralik_obs,s,target_var,ContourLevels,ylim_max,cbar_range)
+%PLOTCOMPAREOBSMODELSURFER  (Ameralik paper helper)
+%   Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+%                 glacial fjord revealed by observations paired with a
+%                 reduced-physics model. JGR: Oceans (submitted).
+%   Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+%   Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+%                 Sea Research; Utrecht University (IMAU)
+%   Last worked on: 2026-06-08
+%   Aim:   depth-time section of observations (top) and model (bottom) with contours
+%   In -> Out: AM5, model run, variable, contour levels -> figure
+%
 % PLOT_COMPAREOBSMODELSURFER Plot 2D timeseries of observations and model.
 %
 % INPUTS:

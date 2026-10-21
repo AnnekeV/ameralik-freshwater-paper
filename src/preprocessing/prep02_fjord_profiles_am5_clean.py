@@ -1,5 +1,13 @@
 """prep02_fjord_profiles_am5_clean.py  -  AM5 CTD record: remove duplicate and rejected casts
 
+Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+              glacial fjord revealed by observations paired with a
+              reduced-physics model. JGR: Oceans (submitted).
+Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+              Sea Research; Utrecht University (IMAU)
+Last worked on: 2025-12-05 (AM5.ipynb)
+
 Why this file exists: the AM5 record (mid-fjord station, 2013-2022) contains rows that
     are exact copies, and on a few dates two casts. The model comparison needs one
     profile per date, so exact copies are dropped and five chosen casts are removed.

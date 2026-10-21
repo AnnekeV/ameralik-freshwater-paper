@@ -2,6 +2,17 @@
 % consistent.
 
 function colors = colors_ameralik()
+%COLORS_AMERALIK  (Ameralik paper helper)
+%   Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+%                 glacial fjord revealed by observations paired with a
+%                 reduced-physics model. JGR: Oceans (submitted).
+%   Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+%   Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+%                 Sea Research; Utrecht University (IMAU)
+%   Last worked on: 2026-06-08
+%   Aim:   one colour and line-style scheme for all figures
+%   In -> Out: - -> struct of colours
+%
 %% colors_ameralik.m
 % Returns a struct with all color definitions for Ameralik plots.
 

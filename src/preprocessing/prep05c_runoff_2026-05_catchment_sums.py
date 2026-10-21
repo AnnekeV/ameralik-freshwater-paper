@@ -1,5 +1,13 @@
 """prep05c_runoff_2026-05_catchment_sums.py  -  RACMO runoff on 1 km -> monthly runoff into Ameralik
 
+Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
+              glacial fjord revealed by observations paired with a
+              reduced-physics model. JGR: Oceans (submitted).
+Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
+Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
+              Sea Research; Utrecht University (IMAU)
+Last worked on: 2026-05-26 (check_out_racmo.py)
+
 Why this file exists: the model takes river runoff as one number per month. This sums the
     1 km RACMO2.3p2 runoff over the parts of the Ameralik catchment that drain ice sheet
     (GrIS), ice caps (GIC) and tundra, and converts it to m3/s. This is the newer RACMO

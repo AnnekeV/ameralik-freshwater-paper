@@ -1,3 +1,11 @@
+% fig07_fig08_figS5_fw_budget.m  -  Figs. 7, 8, S5: freshwater budget and shelf export
+%   Author:  Anneke Vries  |  last worked on: 2026-10-21
+%   Aim:     close the freshwater budget of the upper layers (river, shelf, vertical exchange) and
+%            quantify monthly freshwater export to the shelf, for Kb = 1e-4 and 1e-3
+%   In:      models/ameralik_combined_Kb1e-0{3,4}_C01e+05.mat
+%   Out:     fig07_fw_budget_cumulative.pdf, fig08_fw_shelf_export_monthly_net.pdf,
+%            figS5_fw_shelf_export_monthly_components.pdf
+%
 %% This script computes the freshwater budget and makes figures
 %% Freshwater Budget Script Using compute_budget
 clear; close all;
