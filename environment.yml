@@ -1,4 +1,4 @@
-# Python environment for the Python figure scripts (Fig. 3, Fig. 10, Fig. S1).
+# Python environment for the Python figure scripts (Fig. 3, Fig. 10).
 # Versions are the ones that reproduced the manuscript figures byte for byte.
 # Create:  conda env create -f environment.yml   (or: micromamba create -f environment.yml)
 name: ameralik-paper
@@ -14,7 +14,6 @@ dependencies:
   - cmocean=4.0.3
   - seaborn=0.13.2     # imported by src/helpers/cmaps.py
   - plotly=7.0.0       # imported (not used) by fig03_forcing.py
-  - pillow=12.3.0      # figS1_satellite_winter.py
   - pypdf=6.11.0       # fig10_conceptual.py
   - reportlab=4.5.1    # fig10_conceptual.py
   - pdfrw=0.4          # fig10_conceptual.py (keeps the panels as vector graphics)

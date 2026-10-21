@@ -35,10 +35,6 @@ figures-python:
 	# Fig. 10: the script joins Q1-Q4.pdf in the folder it is run from
 	cd $(DATA)/external/conceptual_panels && $(PYTHON) $(CURDIR)/src/figures/fig10_conceptual.py
 	mv $(DATA)/external/conceptual_panels/Q1-Q4_grid.pdf $(FIG)/fig10_conceptual.pdf
-	$(PYTHON) src/figures/figS1_satellite_winter.py \
-	    $(DATA)/external/sentinel2/2018-03-10-00_00_2018-03-10-23_59_Sentinel-2_L2A_True_color.jpg \
-	    $(DATA)/external/sentinel2/2019-03-02-00_00_2019-03-02-23_59_Sentinel-2_L2A_True_color.jpg \
-	    $(FIG)/figS1_satellite_winter.jpg
 
 model:
 	mkdir -p $(MODELS_DIR)
