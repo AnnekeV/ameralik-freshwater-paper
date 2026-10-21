@@ -69,9 +69,11 @@ for row = 1:2
              'FontSize', fs, 'FontWeight','bold', 'VerticalAlignment','top');
         if row == 1
             xlim(ax, xlimT); xlabel(ax, 'Temperature (°C)');
+            xticks(ax, 0:2:6);    % fixed ticks as in the paper (automatic ticks depend on the axes width)
             title(ax, datestr(Am.dates(idx), 'dd mmm yy'), 'FontSize', fs+1);
         else
             xlim(ax, xlimS); xlabel(ax, 'Salinity');
+            xticks(ax, 26:2:34);  % fixed ticks as in the paper
         end
         if c == 1, ylabel(ax, 'Depth (m)'); end
         if row == 1 && c == 1   % one legend row below the whole figure (inside panels it covers lines)
