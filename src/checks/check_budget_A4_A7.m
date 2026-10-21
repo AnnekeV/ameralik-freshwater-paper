@@ -21,9 +21,9 @@
 
 clear; close all;
 here     = fileparts(mfilename('fullpath'));
-modelDir = fileparts(here);                          % ameralik_nuup_kangerlua
-repoRoot = fileparts(modelDir);                      % fjordrpm
-addpath(fullfile(repoRoot, 'plotting_code'), modelDir);   % compute_budget, calculateDensity
+addpath(fullfile(here, '..'));   % src/ (for paths.m)
+pth      = paths();              % data, model runs, output folders; sets the MATLAB path
+modelDir = pth.models;
 
 Sref   = 33.4;
 runs   = {'ameralik_combined_Kb1e-03_C01e+05.mat', 'vhigh', 1e-3;
@@ -92,10 +92,10 @@ fprintf('\n=== Budget closure (cumulative net minus change in layer FW volume), 
     max(abs(T.value_km3(strcmp(T.quantity, 'closure_net_minus_FWbox')))));
 
 %% Write CSV with provenance header
-out = fullfile(here, 'check_budget_A4_A7.csv');
+out = fullfile(pth.checks, 'check_budget_A4_A7.csv');
 fid = fopen(out, 'w');
 fprintf(fid, '# Annual cumulative FW budget terms (km3, + = into layer), compute_budget.m, Sref = %.1f\n', Sref);
-fprintf(fid, '# source: %s, %s (in ameralik_nuup_kangerlua/); script: paper_checks_2026_10/check_budget_A4_A7.m; %s\n', ...
+fprintf(fid, '# source: %s, %s (in models/); script: src/checks/check_budget_A4_A7.m; %s\n', ...
     runs{1,1}, runs{2,1}, datestr(now, 'yyyy-mm-dd HH:MM'));
 fclose(fid);
 writetable(T, out, 'WriteMode', 'append', 'WriteVariableNames', true);
@@ -123,5 +123,5 @@ for L = 1:size(layers, 1)
     title(ax, sprintf('%d-%d m (solid Kb 1e-3, dashed Kb 1e-4; yellow = peak net)', layers(L,1), layers(L,2)));
     if L == 2, legend(ax, 'Location', 'eastoutside', 'FontSize', 6); end
 end
-exportgraphics(fig, fullfile(here, 'check_budget_A4_A7.png'), 'Resolution', 150);
+exportgraphics(fig, fullfile(pth.checks, 'check_budget_A4_A7.png'), 'Resolution', 150);
 fprintf('Wrote %s and check_budget_A4_A7.png\n', out);

@@ -115,15 +115,18 @@ function fig = plotFWcontentByDepthRange(Am, sims, Sref, depth_ranges, titleStr,
     legend(ax(end), 'Location', 'NorthEast', 'box', 'off')  
 end
 
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % src/ (for paths.m)
+pth = paths();   % data, model runs, output folders; sets the MATLAB path
+
 sims = {
     % load('ameralik_combined_Kb1e-05_C01e+04.mat', 's').s, 
     % load('ameralik_combined_Kb1e-05_C01e+05.mat', 's').s, 
     % load('ameralik_combined_Kb1e-04_C01e+04.mat', 's').s, 
-    load('ameralik_combined_Kb1e-04_C01e+05.mat', 's').s, 
+    load(fullfile(pth.models, 'ameralik_combined_Kb1e-04_C01e+05.mat'), 's').s, 
     % load('ameralik_combined_Kb1e-03_C01e+04.mat', 's').s, 
          % load('ameralik_combined_Kb1e-04_C01e+05_tidal.mat', 's').s, 
 
-    load('ameralik_combined_Kb1e-03_C01e+05.mat', 's').s,
+    load(fullfile(pth.models, 'ameralik_combined_Kb1e-03_C01e+05.mat'), 's').s,
      % load('ameralik_combined_Kb1e-03_C01e+05_2019_only.mat', 's').s,
      % load('ameralik_combined_Kb1e-03_C01e+05_2019_FW_for_2018_shelf').s,
      % load('ameralik_combined_Kb1e-03_C01e+05_2018_shelf_for_2019').s,    
@@ -154,9 +157,8 @@ simNames = {
     };
 
 % Save the structure to a MAT-file
-saveFolder = '/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/data/interim';
-load(fullfile(saveFolder,'Ameralik_AM5.mat'));
-load(fullfile(saveFolder,'Ameralik_mean_daily.mat'));
+load(fullfile(pth.data, 'interim', 'Ameralik_AM5.mat'));
+% (Ameralik_mean_daily.mat was loaded here but never used; dropped)
 
 
 depth_ranges = [
@@ -172,10 +174,8 @@ Sref = 33.4;
 
 close all;
 
-folder_fig = '/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/figures/';
-saveFolder_ts = fullfile(folder_fig, 'comparison_obs_model_timeseries');
 fig = plotFWcontentByDepthRange( ...
     AM5, sims, Sref, depth_ranges, ...
     'FW Content Comparison', simNames, [3 1]);
-savenameS =  fullfile(saveFolder_ts, 'Fig4_FW_Content.pdf');
+savenameS =  fullfile(pth.figures, 'fig04_fw_content.pdf');
 saveFigure(fig, savenameS, 6,6);

@@ -16,8 +16,10 @@
 
 clear; close all;
 here     = fileparts(mfilename('fullpath'));
-modelDir = fileparts(here);
-procDir  = fullfile(fileparts(analysis_data_dir()), 'processed');
+addpath(fullfile(here, '..'));   % src/ (for paths.m)
+pth      = paths();              % data, model runs, output folders; sets the MATLAB path
+modelDir = pth.models;
+procDir  = fullfile(pth.data, 'processed');
 runFile  = 'ameralik_combined_Kb1e-03_C01e+05.mat';   % river forcing is identical in all runs (check_forcing_A1_A2)
 
 m = load(fullfile(modelDir, runFile), 's', 'f_run');
@@ -94,12 +96,12 @@ for y = [2018 2019]
     fprintf('%d: rebuilt Qr on a complete hourly axis = %.3f km3\n', y, trapz(th * 86400, qh) / 1e9);
 end
 
-out = fullfile(here, 'check_river_volume.csv');
+out = fullfile(pth.checks, 'check_river_volume.csv');
 fid = fopen(out, 'w');
 fprintf(fid, '# River freshwater volume: RACMO CSV vs forcing f_run.Qr vs model QVsurf, per year\n');
-fprintf(fid, '# source: %s (f_run, s), racmo_ameralik_{gris,gic,tundra}_runoff_2015_2020.csv; script: paper_checks_2026_10/check_river_volume.m; %s\n', ...
+fprintf(fid, '# source: %s (f_run, s), racmo_ameralik_{gris,gic,tundra}_runoff_2015_2020.csv; script: src/checks/check_river_volume.m; %s\n', ...
     runFile, datestr(now, 'yyyy-mm-dd HH:MM'));
 fclose(fid);
 writetable(R, out, 'WriteMode', 'append');
-writetable(M, fullfile(here, 'check_river_volume_monthly.csv'));
+writetable(M, fullfile(pth.checks, 'check_river_volume_monthly.csv'));
 fprintf('Wrote %s and check_river_volume_monthly.csv\n', out);

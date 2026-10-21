@@ -10,12 +10,13 @@
 clear; close all;
 
 %% --- Paths --------------------------------------------------------------
-folder_paths;
-path2sourcecode = '/Users/annek/Documents/fjordrpm/';
-addpath(genpath(path2sourcecode));
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % src/ (for paths.m)
+pth = paths();   % data, model runs, output folders; sets the MATLAB path
+% FjordRPM (simulation_code) and GSW are added by paths(); before, the whole
+% fjordrpm folder was added with genpath (no duplicate function names there).
 
-saveFolder     = '/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/data/interim';
-folder_profiles = '/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/data/interim/CTDs/';
+saveFolder      = fullfile(pth.data, 'interim');
+folder_profiles = fullfile(pth.data, 'interim', 'CTDs');
 
 %% --- Parameter grid to sweep --------------------------------------------
 Kb_vals = [1e-5, 1e-4, 1e-3];   % vertical mixing coefficients
@@ -63,13 +64,13 @@ t       = t_start : dt : t_end;          % full model time vector
 p.t_save = t_start : 1 : t_end;
 
 %% --- Load observational data --------------------------------------------
-load(fullfile(saveFolder, 'Ameralik_mean_daily.mat'));
+% (Ameralik_mean_daily.mat was loaded here but never used; dropped)
 load(fullfile(saveFolder, 'Ameralik_AM5.mat'));
 
 mask1819 = @(time) (year(time) == 2018 | year(time) == 2019);
 
 %% --- Air temperature forcing --------------------------------------------
-T_temp = readtable('/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/Data/Weather data/DMI/425000.csv', ...
+T_temp = readtable(fullfile(pth.data, 'external', 'DMI', '425000.csv'), ...
     'Delimiter', ';', 'ReadVariableNames', true, 'VariableNamingRule', 'preserve');
 T_temp.Properties.VariableNames{'Hour(utc)'} = 'Hour_utc';
 T_temp.Properties.VariableNames{'101'}       = 'temperature';
@@ -80,9 +81,9 @@ f.tsurf = datenum(T_temp.time).';
 f.Ta    = T_temp.temperature.';
 
 %% --- Runoff forcing -----------------------------------------------------
-T_GIC    = readtable('/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/data/processed/racmo_ameralik_gic_runoff_2015_2020.csv',    'VariableNamingRule', 'preserve');
-T_GrIS   = readtable('/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/data/processed/racmo_ameralik_gris_runoff_2015_2020.csv',   'VariableNamingRule', 'preserve');
-T_Tundra = readtable('/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/data/processed/racmo_ameralik_tundra_runoff_2015_2020.csv', 'VariableNamingRule', 'preserve');
+T_GIC    = readtable(fullfile(pth.data, 'processed', 'racmo_ameralik_gic_runoff_2015_2020.csv'),    'VariableNamingRule', 'preserve');
+T_GrIS   = readtable(fullfile(pth.data, 'processed', 'racmo_ameralik_gris_runoff_2015_2020.csv'),   'VariableNamingRule', 'preserve');
+T_Tundra = readtable(fullfile(pth.data, 'processed', 'racmo_ameralik_tundra_runoff_2015_2020.csv'), 'VariableNamingRule', 'preserve');
 
 T_GIC    = T_GIC(mask1819(T_GIC.time),       :);
 T_GrIS   = T_GrIS(mask1819(T_GrIS.time),     :);
@@ -162,7 +163,7 @@ for iKb = 1:nKb
             p.Kb = Kb_vals(iKb);
             p.C0 = C0_vals(iC0);
 
-            savename = sprintf('ameralik_combined_Kb%0.0e_C0%0.0e%s.mat', p.Kb, p.C0, suffix);
+            savename = fullfile(pth.models, sprintf('ameralik_combined_Kb%0.0e_C0%0.0e%s.mat', p.Kb, p.C0, suffix));
 
             % Skip if file already exists (comment out to rerun everything)
             if isfile(savename)

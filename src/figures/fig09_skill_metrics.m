@@ -15,22 +15,25 @@
 % Set false to show absolute RMSE in the tiled metrics figure instead.
 USE_RELATIVE_RMSE = false;
 
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % src/ (for paths.m)
+pth = paths();   % data, model runs, output folders; sets the MATLAB path
+
 % --- Load Observational data -----------------------------------------------------------
-saveFolder = '/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/data/interim';
+saveFolder = fullfile(pth.data, 'interim');
 load(fullfile(saveFolder,'Ameralik_AM5.mat'));
 % load(fullfile(saveFolder,'Ameralik_mean_daily.mat'));
 
 % --- Simulations ---------------------------------------------------------
 sims = {
-    load('ameralik_combined_Kb1e-05_C01e+05.mat',          's').s,
-    load('ameralik_combined_Kb1e-04_C01e+05.mat',          's').s,
+    load(fullfile(pth.models, 'ameralik_combined_Kb1e-05_C01e+05.mat'),          's').s,
+    load(fullfile(pth.models, 'ameralik_combined_Kb1e-04_C01e+05.mat'),          's').s,
     % load('ameralik_combined_Kb1e-04_C01e+05_no_air_sea.mat','s').s,
     % load('ameralik_combined_Kb1e-04_C01e+05_runoff.mat',   's').s,
-    load('ameralik_combined_Kb1e-03_C01e+05.mat',          's').s,
+    load(fullfile(pth.models, 'ameralik_combined_Kb1e-03_C01e+05.mat'),          's').s,
     % load('ameralik_combined_Kb1e-03_C01e+05_no_air_sea.mat','s').s,
     % load('ameralik_combined_Kb1e-03_C01e+05_no_runoff.mat','s').s,
-    load('ameralik_combined_Kb1e-04_C01e+04.mat',          's').s,
-    load('ameralik_combined_Kb1e-03_C01e+04.mat',          's').s,
+    load(fullfile(pth.models, 'ameralik_combined_Kb1e-04_C01e+04.mat'),          's').s,
+    load(fullfile(pth.models, 'ameralik_combined_Kb1e-03_C01e+04.mat'),          's').s,
 };
 
 simNames = {
@@ -53,9 +56,7 @@ depth_ranges = [
     200 500;
 ];
 Sref          = 33.4;
-folder_fig    = '/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/figures/';
-saveFolder_ts = fullfile(folder_fig, 'comparison_obs_model_timeseries');
-saveFolder_skill_metric = '/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/figures/quantify_model_perfomance';
+saveFolder_skill_metric = pth.figures;
 
 % --- Step 1: compute all FW timeseries: interpolate daily -----------------------------------
 fw = computeFWtimeseries(AM5, sims, simNames, Sref, depth_ranges);
@@ -69,7 +70,7 @@ fig = plotFWtimeseries(fw, metrics, depth_ranges);
 figM    = plotFWmetricsTiled(metrics, USE_RELATIVE_RMSE);
 % Save figure as PDF (exportgraphics crops tightly to the figure -> no full-page border).
 % Do NOT use print('-dpdf') here: it pads to the figure's PaperSize (a full page).
-savePath = fullfile(saveFolder_skill_metric, 'FW_skill_metrics.pdf');
+savePath = fullfile(saveFolder_skill_metric, 'fig09_skill_metrics.pdf');
 exportgraphics(figM, savePath, 'ContentType', 'vector');
 fprintf('Figure saved to: %s\n', savePath);
 

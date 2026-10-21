@@ -21,8 +21,10 @@
 
 clear; close all;
 here     = fileparts(mfilename('fullpath'));
-modelDir = fileparts(here);
-load(fullfile(analysis_data_dir(), 'Ameralik_AM5.mat'), 'AM5');
+addpath(fullfile(here, '..'));   % src/ (for paths.m)
+pth      = paths();              % data, model runs, output folders; sets the MATLAB path
+modelDir = pth.models;
+load(fullfile(pth.data, 'interim', 'Ameralik_AM5.mat'), 'AM5');
 
 files = {'ameralik_combined_Kb1e-05_C01e+05.mat', 'ameralik_combined_Kb1e-04_C01e+05.mat', ...
          'ameralik_combined_Kb1e-03_C01e+05.mat', 'ameralik_combined_Kb1e-04_C01e+04.mat', ...
@@ -75,10 +77,10 @@ fprintf('    centred RMSE^2 = RMSE^2 - bias^2 (checked numerically: max diff %.2
     max(abs(extra.crmse(:).^2 - (metrics.rmse(:).^2 - metrics.bias(:).^2)), [], 'omitnan'));
 
 %% Write CSV
-out = fullfile(here, 'check_skill_A8_A10.csv');
+out = fullfile(pth.checks, 'check_skill_A8_A10.csv');
 fid = fopen(out, 'w');
 fprintf(fid, '# FW content skill per layer/run vs AM5 observations; Sref = %.1f; metrics as FWcontentByDepthRange_Metrics_Fig9.m (working copy 2026-10-16)\n', Sref);
-fprintf(fid, '# source: %s (ameralik_nuup_kangerlua/), Ameralik_AM5.mat (fjord_modelling_ameralik/data/interim); script: paper_checks_2026_10/check_skill_A8_A10.m; %s\n', ...
+fprintf(fid, '# source: %s (models/), Ameralik_AM5.mat (data/interim); script: src/checks/check_skill_A8_A10.m; %s\n', ...
     strjoin(files, ', '), datestr(now, 'yyyy-mm-dd HH:MM'));
 fprintf(fid, '# rmse_centred = sqrt(mean(((sim-mean(sim))-(obs-mean(obs))).^2)); std_ratio = std(sim)/std(obs), both on the matched daily series\n');
 fclose(fid);
@@ -96,7 +98,7 @@ for k = 1:size(depth_ranges, 1)
     ylabel(ax, 'FWC (m)'); title(ax, fw.depthLabels{k}); grid(ax, 'on');
     if k == 1, legend(ax, 'Location', 'eastoutside', 'FontSize', 7); end
 end
-exportgraphics(fig, fullfile(here, 'check_skill_A8_A10.png'), 'Resolution', 150);
+exportgraphics(fig, fullfile(pth.checks, 'check_skill_A8_A10.png'), 'Resolution', 150);
 fprintf('Wrote %s and check_skill_A8_A10.png\n', out);
 
 

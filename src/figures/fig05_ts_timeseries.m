@@ -3,14 +3,17 @@
 
 close all;
 clear all;
-folder_paths; % for saveFolderTS
-saveFolder = '/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/data/interim';
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % src/ (for paths.m)
+pth = paths();   % data, model runs, output folders; sets the MATLAB path
+saveFolder = fullfile(pth.data, 'interim');
+saveFolder_ts = pth.figures;
+if ~exist(fullfile(pth.figures, 'extra'), 'dir'), mkdir(fullfile(pth.figures, 'extra')); end
 
 %% Load data
-load('/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/data/interim/Ameralik_mean_daily.mat'); 
+% (Ameralik_mean_daily.mat was loaded here but never used; dropped)
 load(fullfile(saveFolder,'Ameralik_AM5.mat'));
 % Load first model (already loaded)
-load(    'ameralik_combined_Kb1e-03_C01e+05.mat')  % strong mixing
+load(fullfile(pth.models, 'ameralik_combined_Kb1e-03_C01e+05.mat'))  % strong mixing
 s1 = s;  % store as s1
 s1.rhos = calculateDensity(s1.Ss, s1.Ts);
 
@@ -235,13 +238,12 @@ legend(axAll(end), [hDepth', hObs, hModel1], legendStrings, 'Location', 'best', 
 %% SAVE FIGURE
 % saveas(fig, fullfile(saveFolder_ts, ['Timeseries_comparison_T_S' savename '.png']));
 % saveas(fig, fullfile(saveFolder_ts, ['Timeseries_comparison_T_S' savename '.pdf']));% Save PNG with controlled resolution
-exportgraphics(fig, fullfile(saveFolder_ts, ...
+exportgraphics(fig, fullfile(saveFolder_ts, 'extra', ...   % not in the paper
     ['Timeseries_comparison_T_S' savename '.pdf']));
 t.Padding = 'compact';
 t.TileSpacing = 'compact';
 % Save PDF tightly cropped to the figure area
 exportgraphics(fig, fullfile(saveFolder_ts, ...
-    ['{' ...
-    'Fig5_Timeseries_T_S' savename '.pdf']), ...
+    ['fig05_ts_timeseries' savename '.pdf']), ...   % was ['{' 'Fig5_Timeseries_T_S' ...]: stray '{' in the name
     'ContentType','vector', ...
     'BackgroundColor','none');

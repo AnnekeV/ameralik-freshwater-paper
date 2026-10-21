@@ -5,6 +5,8 @@
 
 
 %% ----------------- Load simulations and observations -----------------
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % src/ (for paths.m)
+pth = paths();   % data, model runs, output folders; sets the MATLAB path
 
 sims = {
     % load('ameralik_combined_Kb1e-05_C01e+04.mat', 's').s, 
@@ -12,7 +14,7 @@ sims = {
     % load('ameralik_combined_Kb1e-04_C01e+04.mat', 's').s, 
     % load('ameralik_combined_Kb1e-04_C01e+05.mat', 's').s, 
     % load('ameralik_combined_Kb1e-03_C01e+04.mat', 's').s, 
-    load('ameralik_combined_Kb1e-03_C01e+05.mat', 's').s,
+    load(fullfile(pth.models, 'ameralik_combined_Kb1e-03_C01e+05.mat'), 's').s,
     };
 simNames = {
     % 'Low mix - Low shelfX',
@@ -24,9 +26,9 @@ simNames = {
     };
 
 % Load Ameralik observation structures
-saveFolder = '/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/data/interim';
+saveFolder = fullfile(pth.data, 'interim');
 load(fullfile(saveFolder,'Ameralik_AM5.mat'));
-load(fullfile(saveFolder,'Ameralik_mean_daily.mat'));
+% (Ameralik_mean_daily.mat was loaded here but never used; dropped)
 
 
 %% ----------------- Plot: Compare obs vs multiple model runs -----------------
@@ -38,8 +40,7 @@ fig = plotCompareObsModelProfilesMultiple(AM5, sims, simNames, tileShape,[0,6 ],
 
 
 % Save figure
-folder_fig = '/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/figures/';
-saveFolder_ts = fullfile(folder_fig,'comparison_obs_model_CTD_all');
+saveFolder_ts = pth.figures;
 base = fullfile(saveFolder_ts,'ObsModelShelfProfiles_comparison19');
 % savenameS = sprintf('%s_very_high_mixing_50m.png', base);
 
@@ -64,15 +65,15 @@ if ~exist('SUMMER_YEAR', 'var'), SUMMER_YEAR = 2019; end   % 2018 -> Fig. S2, 20
 sfxS = '';                     % file-name suffix; was '_v2' while checking the new figures
 summerDates = struct('y2018', [datetime(2018,6,28) datetime(2018,8,20) datetime(2018,9,4)], ...
                      'y2019', [datetime(2019,7,14) datetime(2019,8,9)  datetime(2019,9,9)]);
-summerRuns  = {load('ameralik_combined_Kb1e-04_C01e+05.mat', 's').s, ...
-               load('ameralik_combined_Kb1e-03_C01e+05.mat', 's').s};
+summerRuns  = {load(fullfile(pth.models, 'ameralik_combined_Kb1e-04_C01e+05.mat'), 's').s, ...
+               load(fullfile(pth.models, 'ameralik_combined_Kb1e-03_C01e+05.mat'), 's').s};
 summerKeys  = {'High mix - High shelfX', 'Very high mix - High ShelfX'};   % keys in colors_ameralik
 summerNames = {'High mixing', 'Very high mixing'};
 figS = plotSummerProfiles(AM5, summerRuns, summerKeys, summerNames, ...
                           summerDates.(sprintf('y%d', SUMMER_YEAR)), [0 7], [25 34]);
-sNum = struct('y2018', 'FigS2', 'y2019', 'FigS3');
-saveS = fullfile(saveFolder_ts, sprintf('%s_ObsModelShelfProfiles_comparison%02d_summer%s.png', ...
-                 sNum.(sprintf('y%d', SUMMER_YEAR)), mod(SUMMER_YEAR, 100), sfxS));
+sNum = struct('y2018', 'figS6', 'y2019', 'figS7');
+saveS = fullfile(saveFolder_ts, sprintf('%s_summer_profiles_%d%s.png', ...
+                 sNum.(sprintf('y%d', SUMMER_YEAR)), SUMMER_YEAR, sfxS));
 exportgraphics(figS, saveS, 'Resolution', 280);
 fprintf('Saved %s\n', saveS);
 

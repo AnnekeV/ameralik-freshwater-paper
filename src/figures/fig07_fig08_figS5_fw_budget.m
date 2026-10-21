@@ -1,11 +1,13 @@
 %% This script computes the freshwater budget and makes figures
 %% Freshwater Budget Script Using compute_budget
 clear; close all;
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % src/ (for paths.m)
+pth = paths();   % data, model runs, output folders; sets the MATLAB path
 
 % Load model output
-load ../ameralik_nuup_kangerlua/ameralik_combined_Kb1e-03_C01e+05.mat
+load(fullfile(pth.models, 'ameralik_combined_Kb1e-03_C01e+05.mat'))
 s_vhigh = s;
-load ../ameralik_nuup_kangerlua/ameralik_combined_Kb1e-04_C01e+05.mat
+load(fullfile(pth.models, 'ameralik_combined_Kb1e-04_C01e+05.mat'))
 s_high = s;
 
 colors     = colors_ameralik();
@@ -14,7 +16,6 @@ lsVHIGH    = colors.ls.VHIGH;
 lsHIGH     = colors.ls.HIGH;
 simColors = colors.simColors;
 
-folder_paths; % folder_fig
 
 z_bnd = [0, 110];
 Sref = 33.4;
@@ -75,7 +76,7 @@ legend('River','Shelf','Top','Base','SUM','Tendency'); ylabel('Freshwater flux (
 title("50-110 m")
 
 
-saveFolder = fullfile(folder_fig, 'Freshwater_budget_flux');
+saveFolder = fullfile(pth.figures, 'extra');   % figures not in the paper
 if ~exist(saveFolder, 'dir')
     mkdir(saveFolder);
 end
@@ -295,7 +296,7 @@ hL.Units = 'normalized';  hL.Position = [mL, 0.005, axW, 0.07];
 
 % ── Export ────────────────────────────────────────────────────────────────
 exportgraphics(figCum, fullfile(saveFolder,['Cumulative_FW_budget_high_vhigh_mixing' sfx '.png']), 'Resolution',300);
-exportgraphics(figCum, fullfile(saveFolder,['Fig8_Cumulative_FW_budget_solid_line' sfx '.pdf']), 'ContentType','vector');
+exportgraphics(figCum, fullfile(pth.figures,['fig07_fw_budget_cumulative' sfx '.pdf']), 'ContentType','vector');
 
 
 %% Monthly mean freshwater export — publication-ready
@@ -392,8 +393,8 @@ linkaxes(axC,'xy');  ylim(axC, [-50 550]);
 set(axC(1),'XTickLabel',[]);
 legend(axC(1),'Location','northeast','Box','off','FontSize',fsAx-1,'TextColor',axCol);
 
-exportgraphics(figNet,  fullfile(saveFolder,['Monthly_FW_shelf_export_net' sfx '.pdf']),        'ContentType','vector');
-exportgraphics(figComp, fullfile(saveFolder,['Monthly_FW_shelf_export_components' sfx '.pdf']), 'ContentType','vector');
+exportgraphics(figNet,  fullfile(pth.figures,['fig08_fw_shelf_export_monthly_net' sfx '.pdf']),        'ContentType','vector');
+exportgraphics(figComp, fullfile(pth.figures,['figS5_fw_shelf_export_monthly_components' sfx '.pdf']), 'ContentType','vector');
 
 
 

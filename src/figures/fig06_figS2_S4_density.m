@@ -3,42 +3,45 @@
 % Figure 5 and Figure 6 in the manuscript
 
 close all;
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % src/ (for paths.m)
+pth = paths();   % data, model runs, output folders; sets the MATLAB path
 %% Load data
-load('/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/data/interim/Ameralik_mean_daily.mat'); 
-load(    'ameralik_combined_Kb1e-04_C01e+05.mat')  % tidal
+% (Ameralik_mean_daily.mat was loaded here but never used; dropped)
+load(fullfile(pth.models, 'ameralik_combined_Kb1e-04_C01e+05.mat'))  % tidal
 
 
 %% Load data
-load('/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/data/interim/Ameralik_mean_daily.mat'); 
+% (Ameralik_mean_daily.mat was loaded here but never used; dropped)
 
-folderfig = '/Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/figures/Comparison_obs_model_Surfer_plots';
+folderfig = pth.figures;
 
 densities_shallow = [23, 24, 25, 26, 26.3, 26.5, 26.6, 26.7];
 densities_deep = [26, 26.3, 26.5, 26.6, 26.7];
 
 % %% --- Run 1 ---
 
-load('ameralik_combined_Kb1e-04_C01e+05.mat')  
+load(fullfile(pth.models, 'ameralik_combined_Kb1e-04_C01e+05.mat'))
 
 fig = plotCompareObsModelSurfer(AM5, s, 'rho', densities_deep, 700, [1024.5, 1027])
 % exportgraphics(fig, fullfile(folderfig,'rho_deep_Kb1e-04.png'),'Resolution',300)
-exportgraphics(fig, fullfile(folderfig,'rho_deep_Kb1e-04.pdf'),'Resolution',300)
+exportgraphics(fig, fullfile(folderfig,'figS4_density_deep_Kb1e-04.pdf'),'Resolution',300)
 
 fig = plotCompareObsModelSurfer(AM5, s, 'rho', densities_shallow, 50);
 % exportgraphics(fig, fullfile(folderfig,'rho_shallow_Kb1e-04.png'),'Resolution',300)
-exportgraphics(fig, fullfile(folderfig,'Fig6_surfer_densKb_1e-04_C0_1e+05_50m.pdf'),'Resolution',300)
+exportgraphics(fig, fullfile(folderfig,'figS3_density_50m_Kb1e-04.pdf'),'Resolution',300)
 
 
 %% --- Load second model ---
-load('ameralik_combined_Kb1e-03_C01e+05.mat')  
+load(fullfile(pth.models, 'ameralik_combined_Kb1e-03_C01e+05.mat'))
 
 fig = plotCompareObsModelSurfer(AM5, s, 'rho', densities_deep, 700);
 % exportgraphics(fig, fullfile(folderfig,'rho_deep_Kb1e-03.png'),'Resolution',300)
-exportgraphics(fig, fullfile(folderfig,'rho_deep_Kb1e-03.pdf'),'Resolution',300)
+% finished by hand in Illustrator -> reports/figures/fig06_density_deep_final.png
+exportgraphics(fig, fullfile(folderfig,'fig06_density_deep_Kb1e-03.pdf'),'Resolution',300)
 
 fig = plotCompareObsModelSurfer(AM5, s, 'rho', densities_shallow, 50);
 % exportgraphics(fig, fullfile(folderfig,'rho_shallow_Kb1e-03.png'),'Resolution',300)
-exportgraphics(fig, fullfile(folderfig,'rho_shallow_Kb1e-03.pdf'),'Resolution',300)
+exportgraphics(fig, fullfile(folderfig,'figS2_density_50m_Kb1e-03.pdf'),'Resolution',300)
 
 
 %% --- Load second model ---

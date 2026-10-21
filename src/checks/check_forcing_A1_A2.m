@@ -16,8 +16,10 @@
 
 clear; close all;
 here     = fileparts(mfilename('fullpath'));
-modelDir = fileparts(here);
-ctdDir   = fullfile(analysis_data_dir(), 'CTDs');
+addpath(fullfile(here, '..'));   % src/ (for paths.m)
+pth      = paths();              % data, model runs, output folders; sets the MATLAB path
+modelDir = pth.models;
+ctdDir   = fullfile(pth.data, 'interim', 'CTDs');
 
 %% A1: river T/S and subglacial discharge in every saved run
 files = dir(fullfile(modelDir, 'ameralik_combined_Kb*_C0*.mat'));
@@ -68,10 +70,10 @@ fprintf('\nShallowest cast bottom: %.0f dbar (%s); all reach sill: %d; all held 
     all(A2.reaches_sill), all(A2.held_constant_below));
 
 %% Write outputs (with provenance header)
-out = fullfile(here, 'check_forcing_A1_A2.csv');
+out = fullfile(pth.checks, 'check_forcing_A1_A2.csv');
 fid = fopen(out, 'w');
 fprintf(fid, '# A2 table: shelf (GF3) casts used as forcing in ameralik_combined_*.mat (f_run.Ss)\n');
-fprintf(fid, '# source: %s (CSV), %s (f_run); script: paper_checks_2026_10/check_forcing_A1_A2.m; %s\n', ...
+fprintf(fid, '# source: %s (CSV), %s (f_run); script: src/checks/check_forcing_A1_A2.m; %s\n', ...
     ctdDir, files(end).name, datestr(now, 'yyyy-mm-dd HH:MM'));
 fprintf(fid, '# A1: f_run.Tr in [%g, %g] degC, f_run.Sr in [%g, %g], max|Qsg| = %g, in all %d runs\n', ...
     min([A1.Tr_min]), max([A1.Tr_max]), min([A1.Sr_min]), max([A1.Sr_max]), max([A1.Qsg_maxabs]), numel(A1));
@@ -90,5 +92,5 @@ yline(Hsill, 'r--', 'sill');
 set(gca, 'YDir', 'reverse'); ylim([0 400]);
 xlabel('Shelf forcing salinity f\_run.Ss'); ylabel('Depth (m)');
 title('A2: shelf forcing per cast (o = deepest measurement; below = held constant)');
-exportgraphics(fig, fullfile(here, 'check_forcing_A1_A2.png'), 'Resolution', 150);
+exportgraphics(fig, fullfile(pth.checks, 'check_forcing_A1_A2.png'), 'Resolution', 150);
 fprintf('Wrote %s and check_forcing_A1_A2.png\n', out);
