@@ -1,12 +1,63 @@
 # Ameralik fjord freshwater: code and figures
 
-Code to reproduce the figures and the numbers in
+Code to reproduce the figures in
 
 > Vries, A., et al. *Seasonal freshwater dynamics in a Greenlandic land-terminating glacial fjord revealed by observations paired with a reduced-physics model.* Submitted to JGR: Oceans.
-> <!-- TODO: DOI once published -->
 
-The fjord model is **FjordRPM** (Slater et al., 2025), included here as a git submodule at the exact version used (see [Model version](#model-version)).
-The data and model output are not stored in git; they are archived on Zenodo (see [Data](#data)).
+## About this project
+
+This project aims to better understand the freshwater dynamics of Ameralik, a fjord in southwest Greenland with a land-terminating glacier.
+
+**Approach**
+- We reproduce the observed seasonal cycles of temperature, salinity, density and freshwater content at specific depths with the reduced-physics fjord model FjordRPM.
+- We then calculate a freshwater budget and analyse import and export.
+
+**Forcing**
+- RACMO runoff;
+- the GF3 shelf profiles, outside the Ameralik sill;
+- air temperature at Nuuk.
+
+**Mixing tests:** we tested different vertical mixing coefficients (Kb = 10⁻⁵, 10⁻⁴, 10⁻³ m² s⁻¹) and shelf-exchange strengths (C0 = 10⁴, 10⁵ s).
+
+```mermaid
+flowchart LR
+    subgraph RAW["Raw data (third party)"]
+        R1["GF3 shelf CTD casts"]
+        R2["AM5 fjord CTD casts"]
+        R3["RACMO2.3p2 runoff"]
+        R4["DMI air temperature"]
+    end
+    subgraph PREP["Preprocessing (src/preprocessing)"]
+        P1["prep01 shelf profiles"]
+        P2["prep02-03 AM5 profiles"]
+        P3["prep04-05 runoff per catchment"]
+    end
+    subgraph IN["Model inputs (data/, Zenodo)"]
+        I1["shelf forcing"]
+        I2["AM5 observations + start profile"]
+        I3["monthly runoff"]
+        I4["hourly air temperature"]
+    end
+    M["FjordRPM sweep (src/model)<br/>Kb × C0 = 6 runs"]
+    O["model runs (models/, Zenodo)"]
+    F["figures (src/figures → reports/figures)"]
+    R1 --> P1 --> I1
+    R2 --> P2 --> I2
+    R3 --> P3 --> I3
+    R4 --> I4
+    I1 & I2 & I3 & I4 --> M --> O --> F
+    I2 --> F
+    classDef raw fill:#eceff1,stroke:#90a4ae
+    classDef prep fill:#e3f2fd,stroke:#64b5f6
+    classDef inp fill:#e8f5e9,stroke:#81c784
+    classDef mod fill:#fff3e0,stroke:#ffb74d
+    classDef fig fill:#fce4ec,stroke:#f06292
+    class R1,R2,R3,R4 raw
+    class P1,P2,P3 prep
+    class I1,I2,I3,I4 inp
+    class M,O mod
+    class F fig
+```
 
 ## Quick start
 
@@ -20,94 +71,59 @@ conda env create -f environment.yml && conda activate ameralik-paper
 make figures            # needs MATLAB (R2025b used) for the model figures
 ```
 
-Other target: `make model` (re-run the six model runs; about 20 s each).
-
-MATLAB also needs the [GSW (TEOS-10) toolbox](https://www.teos-10.org), version 3.06: put it in `external/gsw` or point the environment variable `GSW_DIR` to it.
-
-## Figures
-
-Scripts in `src/figures/` and outputs in `reports/figures/` start with the printed figure number, so both folders sort in paper order.
-
-| Figure | Shows | Script (`src/figures/`) | Output (`reports/figures/`) | Model runs | Observations |
-|---|---|---|---|---|---|
-| 1 | Map of the area | made by hand (QGIS / QGreenland) | `fig01_map.pdf` (in git) | – | – |
-| 2 | Model schematic | made by hand (Illustrator) | `fig02_model_schematic.pdf` (in git) | – | – |
-| 3 | Model forcing | `fig03_forcing.py` | `fig03_forcing.png` | – | GF3 shelf CTD, DMI air temperature, RACMO runoff |
-| 4 | Freshwater content per depth range | `fig04_fw_content.m` | `fig04_fw_content.pdf` | Kb 1e-4, 1e-3 | AM5 |
-| 5 | Temperature and salinity time series | `fig05_ts_timeseries.m` | `fig05_ts_timeseries.pdf` | Kb 1e-3 | AM5 |
-| 6 | Density, deep | `fig06_figS2_S4_density.m` | `fig06_density_deep_Kb1e-03.pdf`, finished by hand → `fig06_density_deep_final.png` (in git) | Kb 1e-3 | AM5 |
-| 7 | Cumulative freshwater budget | `fig07_fig08_figS5_fw_budget.m` | `fig07_fw_budget_cumulative.pdf` | Kb 1e-4, 1e-3 | – |
-| 8 | Monthly freshwater shelf export (net) | `fig07_fig08_figS5_fw_budget.m` | `fig08_fw_shelf_export_monthly_net.pdf` | Kb 1e-4, 1e-3 | – |
-| 9 | Model skill per depth range | `fig09_skill_metrics.m` | `fig09_skill_metrics.pdf` | 5 runs | AM5 |
-| 10 | Conceptual seasonal cycle | `fig10_conceptual.py` (joins 4 hand-drawn panels) | `fig10_conceptual.pdf` | – | – |
-| S1 | Winter sea ice, satellite | `figS1_satellite_winter.py` | `figS1_satellite_winter.jpg` | – | Sentinel-2 |
-| S2 | Density, upper 50 m | `fig06_figS2_S4_density.m` | `figS2_density_50m_Kb1e-03.pdf` | Kb 1e-3 | AM5 |
-| S3 | Density, upper 50 m | `fig06_figS2_S4_density.m` | `figS3_density_50m_Kb1e-04.pdf` | Kb 1e-4 | AM5 |
-| S4 | Density, deep | `fig06_figS2_S4_density.m` | `figS4_density_deep_Kb1e-04.pdf` | Kb 1e-4 | AM5 |
-| S5 | Monthly shelf export, components | `fig07_fig08_figS5_fw_budget.m` | `figS5_fw_shelf_export_monthly_components.pdf` | Kb 1e-4, 1e-3 | – |
-| S6 | Profiles, summer 2018 | `figS6_figS7_summer_profiles.m` (`SUMMER_YEAR = 2018`) | `figS6_summer_profiles_2018.png` | Kb 1e-4, 1e-3 | AM5 |
-| S7 | Profiles, summer 2019 | `figS6_figS7_summer_profiles.m` (`SUMMER_YEAR = 2019`) | `figS7_summer_profiles_2019.png` | Kb 1e-4, 1e-3 | AM5 |
-
-"Kb 1e-3" means the run `models/ameralik_combined_Kb1e-03_C01e+05.mat` (vertical mixing Kb = 1e-3 m² s⁻¹, shelf exchange C0 = 1e5 s); C0 = 1e5 unless stated otherwise.
-"AM5" is `data/interim/Ameralik_AM5.mat`, the CTD observations at mid-fjord station AM5, which the paper uses for every model–observation comparison and for the initial profile.
-Figures that the scripts also make but the paper does not use go to `reports/figures/extra/`.
-
-## How the pieces fit together
-
-```
-data/  (Zenodo)                                     src/model/run_ameralik_sweep.m
-  interim/CTDs/*.csv   26 GF3 shelf profiles ─┐       + parameters_ameralik.m
-  interim/Ameralik_AM5.mat  start profile ────┤       + external/fjordrpm (model)
-  processed/racmo_*_2015_2020.csv  runoff ────┼──►    = 6 runs: Kb {1e-5,1e-4,1e-3} × C0 {1e4,1e5}
-  external/DMI/425000.csv  air temperature ───┘            │
-                                                           ▼
-                                                    models/ameralik_combined_*.mat  (Zenodo)
-                                                           │
-           src/figures/*.m  +  src/helpers/  ◄─────────────┘  (+ AM5 observations)
-                 │
-                 ▼
-           reports/figures/
-```
+- `make model` re-runs the six model runs (about 20 s each) into `models/`. The result is identical to the archived runs.
+- MATLAB also needs the [GSW (TEOS-10) toolbox](https://www.teos-10.org), version 3.06. Put it in `external/gsw`, or point the environment variable `GSW_DIR` to it.
 
 ## Repository layout
 
-The layout follows [Cookiecutter Data Science](https://cookiecutter-data-science.drivendata.org/).
+The layout follows [Cookiecutter Data Science](https://cookiecutter-data-science.drivendata.org/). Figure scripts and figures start with the printed figure number, so the folders sort in paper order.
 
 ```
 data/            not in git; from Zenodo
-  external/      third-party files as used: DMI station data, Sentinel-2 images, Fig. 10 panels
-  interim/       Ameralik_AM5.mat (AM5 observations), CTDs/ (GF3 shelf profiles)
-  processed/     RACMO runoff per source (ice sheet, ice caps, tundra), 2015–2020
+  external/      third-party files as used: DMI station data, Fig. 10 panels
+  interim/       Ameralik_AM5.mat (AM5 observations), CTDs/ (GF3 shelf profiles), catchment masks
+  processed/     monthly runoff into Ameralik: runoff_2025-11/ (used by the paper), runoff_2026-05/
   raw/           (empty) where the raw data comes from: see data/raw/README.md
 models/          not in git; the six model runs (from Zenodo, or `make model`)
 external/        fjordrpm (git submodule); gsw (you add it)
 src/
-  paths.m, paths.py   where data, model runs and outputs are (see below)
+  paths.m, paths.py   where data, model runs and outputs are
+  preprocessing/ raw data -> model inputs, numbered in run order (see its README)
   model/         the parameter sweep that made the model runs
   figures/       one script per figure (group), numbered like the paper
   helpers/       shared functions (density, colours, budget, plotting)
 reports/
-  figures/       output figures (the hand-made ones are in git)
-make_all_figures.m, Makefile, environment.yml
+  figures/       output figures (only the small hand-made Fig. 2 is in git)
+make_all_figures.m, Makefile, environment*.yml
 ```
 
-**Paths.** No script contains a machine-specific path. `src/paths.m` and `src/paths.py` look for the data in `$AMERALIK_DATA`, then `./data`; for the model runs in `$AMERALIK_MODELS`, then `./models`. If something is missing they stop with a message saying where to get it.
+**Paths.** No script contains a machine-specific path.
+- `src/paths.m` and `src/paths.py` look for the data in `$AMERALIK_DATA`, then `./data`.
+- They look for the model runs in `$AMERALIK_MODELS`, then `./models`.
+- If something is missing, they stop with a message saying where to get it.
 
 ## Model version
 
-`external/fjordrpm` is the fork [AnnekeV/fjordrpm_Ameralik](https://github.com/AnnekeV/fjordrpm_Ameralik), tag `ameralik-paper-v1`.
-It is upstream [fjord-mix/fjordrpm](https://github.com/fjord-mix/fjordrpm) (`main`, after v1.0) plus these changes in `simulation_code/`. The paper's results depend on them:
+`external/fjordrpm` is the fork [AnnekeV/fjordrpm_Ameralik](https://github.com/AnnekeV/fjordrpm_Ameralik), tag `ameralik-paper-v1`. It is upstream [fjord-mix/fjordrpm](https://github.com/fjord-mix/fjordrpm) (`main`, after v1.0) plus these changes in `simulation_code/`, on which the paper's results depend:
 
 - `get_mixing_fluxes.m`: the Richardson-number mixing term is applied for `Ri >= 0` (upstream: `Ri > 0`). Because negative Ri is set to 0 first, statically unstable interfaces get the full K0 + Kb.
 - `bin_forcings.m`, `bin_shelf_profiles.m`: depths are sorted before interpolation (the GF3 profiles are stored from bottom to top).
 - A passive tracer and extra output (`s.t`, `s.Ri`), which do not affect temperature or salinity.
 
-Note: `run_ameralik_sweep.m` passes `'nearest'` as interpolation method to `bin_shelf_profiles`, but that function always interpolates with `pchip` (nearest-neighbour only outside the measured depth range). The paper runs therefore used `pchip`.
+Note: `run_ameralik_sweep.m` passes `'nearest'` as interpolation method to `bin_shelf_profiles`. That function always interpolates with `pchip`, using nearest-neighbour only outside the measured depth range, so the paper runs used `pchip`.
 
 ## Data
 
 <!-- TODO: Zenodo DOI once uploaded -->
-Zenodo archive: *to be added*. It contains `data/` and `models/` as used here (about 75 MB).
+Zenodo archive: *to be added*. It contains `data/` and `models/` as used here.
+
+**Runoff: two RACMO versions.**
+- The paper's runs used runoff made in November 2025 (`runoff_2025-11`). It is the default, and re-running the model with it gives the archived runs exactly.
+- Those CSVs were later replaced by a newer RACMO version (`runoff_2026-05`), which gives about 4% less runoff (summer lower, winter higher).
+- Try the newer version with `make model RUNOFF=2026-05` and then `make figures-matlab RUNOFF=2026-05`. The output goes to `models/runoff_2026-05/` and `reports/figures/runoff_2026-05/`.
+- Of the 2025-11 version only the monthly total survives; it is recovered from the runs by `src/preprocessing/prep00_runoff_used_in_runs.m`.
+
+**From raw data to model inputs:** `src/preprocessing/` (see its README). Each step reproduces the archived input exactly, except the split by source of the 2025-11 runoff.
 
 Third-party data, cite the original source:
 
@@ -116,17 +132,37 @@ Third-party data, cite the original source:
 | GF3 shelf CTD profiles | Greenland Ecosystem Monitoring, MarineBasis Nuuk |
 | AM5 fjord CTD profiles | Greenland Ecosystem Monitoring / Greenland Climate Research Centre |
 | Air temperature, Nuuk (station 4250) | Danish Meteorological Institute |
-| Runoff | RACMO2.3p2, 1 km (Noël et al.); catchments from Mankoff et al. (2020) |
+| Runoff | RACMO2.3p2, 1 km (Noël et al.); catchments after Mankoff et al. (2020) |
 | Satellite images (Fig. S1) | Copernicus Sentinel-2 L2A, via Sentinel Hub |
 
-How the files in `data/interim` and `data/processed` were made from the raw data is described in `src/preprocessing/README.md` (scripts to follow).
+## Figures
+
+| Figure | What it shows | How to reproduce |
+|---|---|---|
+| 3 | Model forcing: shelf T and S, air temperature, runoff | `make figures-python` (`fig03_forcing.py`) |
+| 4 | Freshwater content per depth range, model vs AM5 | `make figures-matlab` (`fig04_fw_content.m`) |
+| 5 | Temperature and salinity at fixed depths, model vs AM5 | `make figures-matlab` (`fig05_ts_timeseries.m`) |
+| 7 | Cumulative freshwater budget, 0–50 and 50–200 m | `make figures-matlab` (`fig07_fig08_figS5_fw_budget.m`) |
+| 8 | Monthly net freshwater export to the shelf | `make figures-matlab` (`fig07_fig08_figS5_fw_budget.m`) |
+| 9 | Model skill (r, RMSE, bias) per depth range and run | `make figures-matlab` (`fig09_skill_metrics.m`) |
+| 10 | Conceptual seasonal cycle | `make figures-python` (`fig10_conceptual.py`, joins four hand-drawn panels) |
+| S2 | Density, upper 50 m, Kb = 10⁻³ | `make figures-matlab` (`fig06_figS2_S4_density.m`) |
+| S3 | Density, upper 50 m, Kb = 10⁻⁴ | `make figures-matlab` (`fig06_figS2_S4_density.m`) |
+| S4 | Density, full depth, Kb = 10⁻⁴ | `make figures-matlab` (`fig06_figS2_S4_density.m`) |
+| S5 | Monthly shelf import and export | `make figures-matlab` (`fig07_fig08_figS5_fw_budget.m`) |
+| S6 | T and S profiles, summer 2018 | `make figures-matlab` (`figS6_figS7_summer_profiles.m`) |
+| S7 | T and S profiles, summer 2019 | `make figures-matlab` (`figS6_figS7_summer_profiles.m`) |
+
+Not reproducible from code: Fig. 1 (map made in QGIS), Fig. 2 (schematic drawn in Illustrator), Fig. 6 (finished by hand in Illustrator from `fig06_density_deep_Kb1e-03.pdf`), and Fig. S1 (two Sentinel-2 images, 10 March 2018 and 2 March 2019, placed side by side). Fig. 2 is in `reports/figures/`; the finished Figs. 1, 6 and S1 are in the Zenodo archive (large images are kept out of git).
 
 ## Known limitations
 
-- **Re-running the model does not yet reproduce the archived runs.** The runs were made on 2026-05-19 with RACMO runoff CSVs that were overwritten on 2026-05-26. The CSVs here are the newer ones: the runoff forcing in the archived runs (`f_run.Qr`) is about 4% larger in total (4–7% more in summer, about 6% less in winter). Everything else in the forcing is identical. The figures and checks use the archived runs and are not affected; Fig. 3 (panel d) shows the newer CSVs. <!-- TODO: recover the 2026-05-19 CSVs (OneDrive version history), or decide which runoff the paper uses -->
-- Fig. 6 was finished by hand in Illustrator; the script makes the version before that edit.
-- Figs. 1, 2 and the four panels of Fig. 10 are drawn by hand.
+- The 2025-11 runoff is available only as a monthly total, so Fig. 3 (panel d) shows the 2026-05 runoff by source, not the runoff the model used.
+- Fig. S4 in the submitted manuscript has larger text than S2 and S3; the script makes it with the same text size as S2 and S3, and the manuscript will use that version.
 
-## License
+## To do
 
-<!-- TODO: choose (FjordRPM is BSD-3-Clause) -->
+<!-- TODO before publishing -->
+- Paper citation and DOI.
+- Zenodo DOI for `data/` and `models/`.
+- Licence (FjordRPM is BSD-3-Clause).
