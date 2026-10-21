@@ -26,7 +26,7 @@ FIG    := reports/figures
 figures: figures-python figures-matlab
 
 figures-matlab:
-	AMERALIK_MODELS=$(MODELS_DIR) AMERALIK_FIGURES=$(CURDIR)/$(FIG_DIR) $(MATLAB) -batch "run('make_all_figures.m')"
+	AMERALIK_MODELS=$(CURDIR)/$(MODELS_DIR) AMERALIK_FIGURES=$(CURDIR)/$(FIG_DIR) $(MATLAB) -batch "run('make_all_figures.m')"
 
 figures-python:
 	mkdir -p $(FIG)
