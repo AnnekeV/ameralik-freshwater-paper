@@ -40,12 +40,12 @@ flowchart LR
     end
     M["FjordRPM sweep (src/model)<br/>Kb × C0 = 6 runs"]
     O["model runs (models/, Zenodo)"]
-    F["figures (src/figures → reports/figures)"]
+    F["figures"]
     R1 --> P1 --> I1
     R2 --> P2 --> I2
     R3 --> P3 --> I3
     R4 --> I4
-    I1 & I2 & I3 & I4 --> M --> O --> F
+    I1 & I2 & I3 & I4 --> M --> F
     I2 --> F
     classDef raw fill:#eceff1,stroke:#90a4ae
     classDef prep fill:#e3f2fd,stroke:#64b5f6
@@ -155,10 +155,8 @@ Third-party data, cite the original source:
 
 Not reproducible from code: Fig. 1 (map made in QGIS), Fig. 2 (schematic drawn in Illustrator), Fig. 6 (finished by hand in Illustrator from `fig06_density_deep_Kb1e-03.pdf`), and Fig. S1 (two Sentinel-2 images, 10 March 2018 and 2 March 2019, placed side by side). Fig. 2 is in `reports/figures/`; the finished Figs. 1, 6 and S1 are in the Zenodo archive (large images are kept out of git).
 
-## Known limitations
 
-- The 2025-11 runoff is available only as a monthly total, so Fig. 3 (panel d) shows the 2026-05 runoff by source, not the runoff the model used.
-- Fig. S4 in the submitted manuscript has larger text than S2 and S3; the script makes it with the same text size as S2 and S3, and the manuscript will use that version.
+
 
 ## To do
 
@@ -166,3 +164,6 @@ Not reproducible from code: Fig. 1 (map made in QGIS), Fig. 2 (schematic drawn i
 - Paper citation and DOI.
 - Zenodo DOI for `data/` and `models/`.
 - Licence (FjordRPM is BSD-3-Clause).
+## Known limitations
+
+- The 2025-11 runoff is available only as a monthly total, so Fig. 3 (panel d) shows the 2026-05 runoff by source, not the runoff the model used.
