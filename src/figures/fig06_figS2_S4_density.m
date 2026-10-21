@@ -5,6 +5,7 @@
 close all;
 addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % src/ (for paths.m)
 pth = paths();   % data, model runs, output folders; sets the MATLAB path
+load(fullfile(pth.data, 'interim', 'Ameralik_AM5.mat'));   % AM5: observations plotted below
 %% Load data
 % (Ameralik_mean_daily.mat was loaded here but never used; dropped)
 load(fullfile(pth.models, 'ameralik_combined_Kb1e-04_C01e+05.mat'))  % tidal
