@@ -20,7 +20,7 @@ conda env create -f environment.yml && conda activate ameralik-paper
 make figures            # needs MATLAB (R2025b used) for the model figures
 ```
 
-Other targets: `make checks` (numbers quoted in the text, written to `reports/checks/`) and `make model` (re-run the six model runs; about 20 s each).
+Other target: `make model` (re-run the six model runs; about 20 s each).
 
 MATLAB also needs the [GSW (TEOS-10) toolbox](https://www.teos-10.org), version 3.06: put it in `external/gsw` or point the environment variable `GSW_DIR` to it.
 
@@ -63,11 +63,10 @@ data/  (Zenodo)                                     src/model/run_ameralik_sweep
                                                            ▼
                                                     models/ameralik_combined_*.mat  (Zenodo)
                                                            │
-           src/figures/*.m  +  src/helpers/  ◄─────────────┤  (+ AM5 observations)
-           src/checks/*.m                    ◄─────────────┘
+           src/figures/*.m  +  src/helpers/  ◄─────────────┘  (+ AM5 observations)
                  │
                  ▼
-           reports/figures/, reports/checks/
+           reports/figures/
 ```
 
 ## Repository layout
@@ -87,10 +86,8 @@ src/
   model/         the parameter sweep that made the model runs
   figures/       one script per figure (group), numbered like the paper
   helpers/       shared functions (density, colours, budget, plotting)
-  checks/        scripts that recompute numbers quoted in the text
 reports/
   figures/       output figures (the hand-made ones are in git)
-  checks/        output of src/checks (in git)
 make_all_figures.m, Makefile, environment.yml
 ```
 

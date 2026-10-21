@@ -17,3 +17,9 @@
 *.asv
 __pycache__/
 .ipynb_checkpoints/
+
+# Number checks for the manuscript: kept locally, not published
+/src/checks/
+/reports/checks/
+# Working notes
+/reports/HEADERS_DRAFT.md
