@@ -1,3 +1,73 @@
+% Fig. 4: freshwater content per depth range, model (Kb = 1e-4, 1e-3; C0 = 1e5) vs AM5.
+% (The plotting function used to be at the top of this file, which made MATLAB treat the
+%  file as a function file; it is now a local function at the end. Code unchanged.)
+
+addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % src/ (for paths.m)
+pth = paths();   % data, model runs, output folders; sets the MATLAB path
+
+sims = {
+    % load('ameralik_combined_Kb1e-05_C01e+04.mat', 's').s, 
+    % load('ameralik_combined_Kb1e-05_C01e+05.mat', 's').s, 
+    % load('ameralik_combined_Kb1e-04_C01e+04.mat', 's').s, 
+    load(fullfile(pth.models, 'ameralik_combined_Kb1e-04_C01e+05.mat'), 's').s, 
+    % load('ameralik_combined_Kb1e-03_C01e+04.mat', 's').s, 
+         % load('ameralik_combined_Kb1e-04_C01e+05_tidal.mat', 's').s, 
+
+    load(fullfile(pth.models, 'ameralik_combined_Kb1e-03_C01e+05.mat'), 's').s,
+     % load('ameralik_combined_Kb1e-03_C01e+05_2019_only.mat', 's').s,
+     % load('ameralik_combined_Kb1e-03_C01e+05_2019_FW_for_2018_shelf').s,
+     % load('ameralik_combined_Kb1e-03_C01e+05_2018_shelf_for_2019').s,    
+     % load('ameralik_combined_Kb1e-03_C01e+05_double_runoff').s,  
+     % load('ameralik_combined_Kb1e-03_C01e+04_double_runoff').s,  
+     %    load('ameralik_combined_Kb1e-04_C01e+04_subglacial').s,
+     % load('ameralik_combined_Kb1e-03_C01e+05_subglacial').s,
+     % load('ameralik_combined_Kb1e-03_C01e+04_subglacial').s,
+
+    };
+simNames = {
+    % 'Low mix - Low shelfX',
+    % 'Low mix - High shelfX',
+    % 'High mix - Low shelfX', 
+        'K_b = 10^{-4} m^2 s^{-1}', %'High mix - High shelfX',
+      % 'Very high mix - Low ShelfX',
+           % 'High mix tidal - High shelf' ,
+        'K_b = 10^{-3} m^2 s^{-1}', %'Very high mix - High ShelfX',
+    % 'Very high mix - High ShelfX - 2019 only',
+    % '2019 FW 2018 Shelf and rest',
+    % '2018 Shelf for 2019',
+    % 'Double runoff - Very high mix - High ShelfX',
+     % % 'Double runoff - Very high mix - Low shelfX',
+     %      'Subglacial - High mix - Low shelfX',
+     % 'Subglacial - Very high mix - Low shelfX',
+     % 'Subglacial - Very high mix - High shelfX',
+
+    };
+
+% Save the structure to a MAT-file
+load(fullfile(pth.data, 'interim', 'Ameralik_AM5.mat'));
+% (Ameralik_mean_daily.mat was loaded here but never used; dropped)
+
+
+depth_ranges = [
+    % 0 5;
+                % 0 5;
+                0 50;
+                % 50 200;
+                50 200;
+                200 500;
+                ];
+
+Sref = 33.4;
+
+close all;
+
+fig = plotFWcontentByDepthRange( ...
+    AM5, sims, Sref, depth_ranges, ...
+    'FW Content Comparison', simNames, [3 1]);
+savenameS =  fullfile(pth.figures, 'fig04_fw_content.pdf');
+saveFigure(fig, savenameS, 6,6);
+
+%% ------------------ Local function ------------------
 function fig = plotFWcontentByDepthRange(Am, sims, Sref, depth_ranges, titleStr, simNames, tileShape)
 % Plot FW content per depth range in configurable subplot tile layout
 % Example tileShape:
@@ -114,68 +184,3 @@ function fig = plotFWcontentByDepthRange(Am, sims, Sref, depth_ranges, titleStr,
     
     legend(ax(end), 'Location', 'NorthEast', 'box', 'off')  
 end
-
-addpath(fullfile(fileparts(mfilename('fullpath')), '..'));   % src/ (for paths.m)
-pth = paths();   % data, model runs, output folders; sets the MATLAB path
-
-sims = {
-    % load('ameralik_combined_Kb1e-05_C01e+04.mat', 's').s, 
-    % load('ameralik_combined_Kb1e-05_C01e+05.mat', 's').s, 
-    % load('ameralik_combined_Kb1e-04_C01e+04.mat', 's').s, 
-    load(fullfile(pth.models, 'ameralik_combined_Kb1e-04_C01e+05.mat'), 's').s, 
-    % load('ameralik_combined_Kb1e-03_C01e+04.mat', 's').s, 
-         % load('ameralik_combined_Kb1e-04_C01e+05_tidal.mat', 's').s, 
-
-    load(fullfile(pth.models, 'ameralik_combined_Kb1e-03_C01e+05.mat'), 's').s,
-     % load('ameralik_combined_Kb1e-03_C01e+05_2019_only.mat', 's').s,
-     % load('ameralik_combined_Kb1e-03_C01e+05_2019_FW_for_2018_shelf').s,
-     % load('ameralik_combined_Kb1e-03_C01e+05_2018_shelf_for_2019').s,    
-     % load('ameralik_combined_Kb1e-03_C01e+05_double_runoff').s,  
-     % load('ameralik_combined_Kb1e-03_C01e+04_double_runoff').s,  
-     %    load('ameralik_combined_Kb1e-04_C01e+04_subglacial').s,
-     % load('ameralik_combined_Kb1e-03_C01e+05_subglacial').s,
-     % load('ameralik_combined_Kb1e-03_C01e+04_subglacial').s,
-
-    };
-simNames = {
-    % 'Low mix - Low shelfX',
-    % 'Low mix - High shelfX',
-    % 'High mix - Low shelfX', 
-        'K_b = 10^{-4} m^2 s^{-1}', %'High mix - High shelfX',
-      % 'Very high mix - Low ShelfX',
-           % 'High mix tidal - High shelf' ,
-        'K_b = 10^{-3} m^2 s^{-1}', %'Very high mix - High ShelfX',
-    % 'Very high mix - High ShelfX - 2019 only',
-    % '2019 FW 2018 Shelf and rest',
-    % '2018 Shelf for 2019',
-    % 'Double runoff - Very high mix - High ShelfX',
-     % % 'Double runoff - Very high mix - Low shelfX',
-     %      'Subglacial - High mix - Low shelfX',
-     % 'Subglacial - Very high mix - Low shelfX',
-     % 'Subglacial - Very high mix - High shelfX',
-
-    };
-
-% Save the structure to a MAT-file
-load(fullfile(pth.data, 'interim', 'Ameralik_AM5.mat'));
-% (Ameralik_mean_daily.mat was loaded here but never used; dropped)
-
-
-depth_ranges = [
-    % 0 5;
-                % 0 5;
-                0 50;
-                % 50 200;
-                50 200;
-                200 500;
-                ];
-
-Sref = 33.4;
-
-close all;
-
-fig = plotFWcontentByDepthRange( ...
-    AM5, sims, Sref, depth_ranges, ...
-    'FW Content Comparison', simNames, [3 1]);
-savenameS =  fullfile(pth.figures, 'fig04_fw_content.pdf');
-saveFigure(fig, savenameS, 6,6);
