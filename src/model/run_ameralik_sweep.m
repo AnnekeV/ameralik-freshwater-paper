@@ -187,7 +187,7 @@ for iKb = 1:nKb
                 % so there is no temperature gradient driving exchange.
                 % Simplest approach: set Ta = 0 and rely on p flags if available,
                 % otherwise override here.
-                f_run.Ta = np.nan;
+                f_run.Ta = NaN;   % was np.nan (Python syntax); branch is off in the paper runs
             end
 
             % --- Run model -----------------------------------------------
