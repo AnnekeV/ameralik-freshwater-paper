@@ -1,0 +1,19 @@
+# Data and model runs are archived on Zenodo, not in git (see README)
+/data/**
+!/data/**/
+!/data/**/README.md
+/models/*
+!/models/README.md
+
+# Generated figures; only the hand-made figures are tracked
+/reports/figures/*
+!/reports/figures/fig01_map.pdf
+!/reports/figures/fig02_model_schematic.pdf
+!/reports/figures/fig06_density_deep_final.png
+/reports/checks/*.png
+
+# OS / editor / Python
+.DS_Store
+*.asv
+__pycache__/
+.ipynb_checkpoints/
