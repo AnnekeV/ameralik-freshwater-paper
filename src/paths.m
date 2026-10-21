@@ -4,7 +4,7 @@ function p = paths()
 %     repo     repository root
 %     data     data folder (external/, interim/, processed/)
 %     models   folder with the ameralik_combined_Kb*_C0*.mat model runs
-%     figures  output folder for figures (reports/figures)
+%     figures  output folder for figures (reports/figures, or env var AMERALIK_FIGURES)
 %     checks   output folder for the number checks (reports/checks)
 %   and adds to the MATLAB path: src/helpers, the FjordRPM model code
 %   (external/fjordrpm/simulation_code + plotting_code) and the GSW toolbox.
@@ -27,7 +27,9 @@ if isempty(dir(fullfile(p.models, 'ameralik_combined_*.mat')))
             'or make them with src/model/run_ameralik_sweep.m.'], p.models, zenodo);
 end
 p.figures = fullfile(p.repo, 'reports', 'figures');
+if ~isempty(getenv('AMERALIK_FIGURES')), p.figures = getenv('AMERALIK_FIGURES'); end
 p.checks  = fullfile(p.repo, 'reports', 'checks');
+if ~isempty(getenv('AMERALIK_CHECKS')), p.checks = getenv('AMERALIK_CHECKS'); end
 if ~exist(p.figures, 'dir'), mkdir(p.figures); end
 
 fjordrpm = fullfile(p.repo, 'external', 'fjordrpm');

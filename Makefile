@@ -1,10 +1,22 @@
 # Make the paper's figures and model runs.
 #   make figures   all figures            -> reports/figures/
 #   make model     re-run the 6 model runs -> models/ (skips runs that already exist)
+#   add RUNOFF=2026-05 to either to use the newer RACMO runoff (see below)
 # Set MATLAB=/path/to/matlab if `matlab` is not on your PATH, and DATA=... if
 # the data folder is not ./data (same as the AMERALIK_DATA environment variable).
 
 MATLAB ?= matlab
+# RACMO runoff version for `make model` / `make figures-matlab`:
+#   2025-11 (default) = what the paper's runs used -> models/, reports/figures/
+#   2026-05           = newer RACMO version       -> models/runoff_2026-05/, reports/figures/runoff_2026-05/
+RUNOFF ?= 2025-11
+ifeq ($(RUNOFF),2025-11)
+  MODELS_DIR := models
+  FIG_DIR    := reports/figures
+else
+  MODELS_DIR := models/runoff_$(RUNOFF)
+  FIG_DIR    := reports/figures/runoff_$(RUNOFF)
+endif
 PYTHON ?= python
 DATA   ?= data
 FIG    := reports/figures
@@ -14,7 +26,7 @@ FIG    := reports/figures
 figures: figures-python figures-matlab
 
 figures-matlab:
-	$(MATLAB) -batch "run('make_all_figures.m')"
+	AMERALIK_MODELS=$(MODELS_DIR) AMERALIK_FIGURES=$(CURDIR)/$(FIG_DIR) $(MATLAB) -batch "run('make_all_figures.m')"
 
 figures-python:
 	mkdir -p $(FIG)
@@ -29,4 +41,5 @@ figures-python:
 	    $(FIG)/figS1_satellite_winter.jpg
 
 model:
-	$(MATLAB) -batch "run('src/model/run_ameralik_sweep.m')"
+	mkdir -p $(MODELS_DIR)
+	AMERALIK_RUNOFF=$(RUNOFF) AMERALIK_MODELS=$(CURDIR)/$(MODELS_DIR) $(MATLAB) -batch "run('src/model/run_ameralik_sweep.m')"

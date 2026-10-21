@@ -61,13 +61,13 @@ ds_GF3 = ds_GF3_2018_2019
 unique_CTD_dates = np.unique(ds_GF3['datedatetime'].dt.date)
 
 # --- notebook cell 9 ---
-df_ice = pd.read_csv(DATA / 'processed/racmo_ameralik_gris_runoff_2015_2020.csv')
+df_ice = pd.read_csv(DATA / 'processed/runoff_2026-05/racmo_ameralik_gris_runoff_2015_2020.csv')
 df_ice['time'] = pd.to_datetime(df_ice['time'])
 
-df_GIC = pd.read_csv(DATA / 'processed/racmo_ameralik_gic_runoff_2015_2020.csv')
+df_GIC = pd.read_csv(DATA / 'processed/runoff_2026-05/racmo_ameralik_gic_runoff_2015_2020.csv')
 df_GIC['time'] = pd.to_datetime(df_GIC['time'])
 
-df_tundra = pd.read_csv(DATA / 'processed/racmo_ameralik_tundra_runoff_2015_2020.csv')
+df_tundra = pd.read_csv(DATA / 'processed/runoff_2026-05/racmo_ameralik_tundra_runoff_2015_2020.csv')
 df_tundra['time'] = pd.to_datetime(df_tundra['time'])
 
 # --- notebook cell 10 ---

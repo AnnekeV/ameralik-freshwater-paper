@@ -81,16 +81,35 @@ f.tsurf = datenum(T_temp.time).';
 f.Ta    = T_temp.temperature.';
 
 %% --- Runoff forcing -----------------------------------------------------
-T_GIC    = readtable(fullfile(pth.data, 'processed', 'racmo_ameralik_gic_runoff_2015_2020.csv'),    'VariableNamingRule', 'preserve');
-T_GrIS   = readtable(fullfile(pth.data, 'processed', 'racmo_ameralik_gris_runoff_2015_2020.csv'),   'VariableNamingRule', 'preserve');
-T_Tundra = readtable(fullfile(pth.data, 'processed', 'racmo_ameralik_tundra_runoff_2015_2020.csv'), 'VariableNamingRule', 'preserve');
+% Two RACMO versions (set with environment variable AMERALIK_RUNOFF):
+%   2025-11 (default): the runoff the paper's runs used; only the total survives,
+%                      recovered by src/preprocessing/prep00_runoff_used_in_runs.m
+%   2026-05:           newer RACMO version, per source (ice sheet, ice caps, tundra)
+runoff_version = getenv('AMERALIK_RUNOFF');
+if isempty(runoff_version), runoff_version = '2025-11'; end
+runoffDir = fullfile(pth.data, 'processed', ['runoff_' runoff_version]);
+fprintf('Runoff version %s (%s)\n', runoff_version, runoffDir);
+switch runoff_version
+    case '2025-11'
+        T_total  = readtable(fullfile(runoffDir, 'racmo_ameralik_total_runoff_2018_2019.csv'), ...
+                             'VariableNamingRule', 'preserve', 'CommentStyle', '#');
+        T_total  = T_total(mask1819(T_total.time), :);
+        runoff   = T_total.runoff_m3_s.';
+        t_runoff = datenum(T_total.time(:)).';
+    case '2026-05'
+        T_GIC    = readtable(fullfile(runoffDir, 'racmo_ameralik_gic_runoff_2015_2020.csv'),    'VariableNamingRule', 'preserve');
+        T_GrIS   = readtable(fullfile(runoffDir, 'racmo_ameralik_gris_runoff_2015_2020.csv'),   'VariableNamingRule', 'preserve');
+        T_Tundra = readtable(fullfile(runoffDir, 'racmo_ameralik_tundra_runoff_2015_2020.csv'), 'VariableNamingRule', 'preserve');
 
-T_GIC    = T_GIC(mask1819(T_GIC.time),       :);
-T_GrIS   = T_GrIS(mask1819(T_GrIS.time),     :);
-T_Tundra = T_Tundra(mask1819(T_Tundra.time), :);
+        T_GIC    = T_GIC(mask1819(T_GIC.time),       :);
+        T_GrIS   = T_GrIS(mask1819(T_GrIS.time),     :);
+        T_Tundra = T_Tundra(mask1819(T_Tundra.time), :);
 
-runoff   = (T_GIC.runoff_m3_s + T_GrIS.runoff_m3_s + T_Tundra.runoff_m3_s).';
-t_runoff = datenum(T_GIC.time(:)).';
+        runoff   = (T_GIC.runoff_m3_s + T_GrIS.runoff_m3_s + T_Tundra.runoff_m3_s).';
+        t_runoff = datenum(T_GIC.time(:)).';
+    otherwise
+        error('Unknown runoff version "%s" (use 2025-11 or 2026-05)', runoff_version);
+end
 
 % Extend time series at both ends to avoid extrapolation
 dt_rn        = median(diff(t_runoff));
