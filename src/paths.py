@@ -28,3 +28,25 @@ def _first_existing(env_var, default, what):
 DATA = _first_existing("AMERALIK_DATA", REPO / "data", "data folder")
 FIGURES = REPO / "reports" / "figures"
 FIGURES.mkdir(parents=True, exist_ok=True)
+
+
+def raw(kind):
+    """Root folder of the raw (third-party) data, only needed for src/preprocessing.
+
+    kind = "obs":   CTD casts and station lists (CTD/2018, CTD/2019); env var AMERALIK_RAW_OBS
+    kind = "racmo": RACMO2.3p2 runoff and masks (RACMO2.3p2/...);    env var AMERALIK_RAW_RACMO
+    Defaults are where they live on AV's machine; see data/raw/README.md for the sources.
+    """
+    options = {
+        "obs": ("AMERALIK_RAW_OBS", Path.home() / "Library/CloudStorage/OneDrive-SharedLibraries-NIOZ"
+                / "PhD Anneke Vries - General/Data",
+                "raw CTD data (Greenland Ecosystem Monitoring, MarineBasis Nuuk)"),
+        "racmo": ("AMERALIK_RAW_RACMO", Path("/Volumes/Intenso_Working_SSD/Work"),
+                  "RACMO2.3p2 runoff (IMAU, Utrecht University)"),
+    }
+    env_var, default, what = options[kind]
+    d = Path(os.environ[env_var]) if os.environ.get(env_var) else default
+    if not d.is_dir():
+        raise FileNotFoundError(f"{what} not found in {d}. Set {env_var} to its folder; "
+                                f"see data/raw/README.md for where to get it.")
+    return d

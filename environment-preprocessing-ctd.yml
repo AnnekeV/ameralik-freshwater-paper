@@ -1,0 +1,14 @@
+# Environment for the CTD preprocessing steps (src/preprocessing/prep01, prep02).
+# Same package versions as the environment that made the archived files (Dec 2025),
+# so the output can be compared byte for byte.
+# Create:  conda env create -f environment-preprocessing-ctd.yml
+name: ameralik-prep-ctd
+channels:
+  - conda-forge
+dependencies:
+  - python=3.9
+  - ctd=1.4.4          # reads Seabird .cnv files
+  - pandas=1.5.3
+  - numpy=1.24.3
+  - xarray=2023.2.0
+  - netcdf4
