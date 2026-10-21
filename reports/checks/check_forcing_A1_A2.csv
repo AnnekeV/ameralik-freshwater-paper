@@ -1,5 +1,5 @@
 # A2 table: shelf (GF3) casts used as forcing in ameralik_combined_*.mat (f_run.Ss)
-# source: /Users/annek/Library/CloudStorage/OneDrive-SharedLibraries-NIOZ/PhD Anneke Vries - General/fjord_modelling_ameralik/data/interim/CTDs (CSV), ameralik_combined_Kb1e-05_C01e+05.mat (f_run); script: paper_checks_2026_10/check_forcing_A1_A2.m; 2026-10-16 19:10
+# source: /Users/annek/Documents/ameralik-freshwater-paper/data/interim/CTDs (CSV), ameralik_combined_Kb1e-05_C01e+05.mat (f_run); script: src/checks/check_forcing_A1_A2.m; 2026-10-21 21:39
 # A1: f_run.Tr in [0, 0] degC, f_run.Sr in [0, 0], max|Qsg| = 0, in all 6 runs
 cast,deepest_pressure_dbar,reaches_sill,salinity_at_deepest,held_constant_below
 20180110_HS180110,322,1,32.6042,1

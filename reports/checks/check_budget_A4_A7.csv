@@ -1,5 +1,5 @@
 # Annual cumulative FW budget terms (km3, + = into layer), compute_budget.m, Sref = 33.4
-# source: ameralik_combined_Kb1e-03_C01e+05.mat, ameralik_combined_Kb1e-04_C01e+05.mat (in ameralik_nuup_kangerlua/); script: paper_checks_2026_10/check_budget_A4_A7.m; 2026-10-16 19:10
+# source: ameralik_combined_Kb1e-03_C01e+05.mat, ameralik_combined_Kb1e-04_C01e+05.mat (in models/); script: src/checks/check_budget_A4_A7.m; 2026-10-21 21:38
 run,Kb,year,layer,quantity,value_km3,date
 vhigh,0.001,2018,L0_50,FW_river_yearend,3.31699919767898,
 vhigh,0.001,2018,L0_50,FW_shelf_yearend,-4.92537405670281,

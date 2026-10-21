@@ -126,6 +126,7 @@ How the files in `data/interim` and `data/processed` were made from the raw data
 
 ## Known limitations
 
+- **Re-running the model does not yet reproduce the archived runs.** The runs were made on 2026-05-19 with RACMO runoff CSVs that were overwritten on 2026-05-26. The CSVs here are the newer ones: the runoff forcing in the archived runs (`f_run.Qr`) is about 4% larger in total (4–7% more in summer, about 6% less in winter). Everything else in the forcing is identical. The figures and checks use the archived runs and are not affected; Fig. 3 (panel d) shows the newer CSVs. <!-- TODO: recover the 2026-05-19 CSVs (OneDrive version history), or decide which runoff the paper uses -->
 - Fig. 6 was finished by hand in Illustrator; the script makes the version before that edit.
 - Figs. 1, 2 and the four panels of Fig. 10 are drawn by hand.
 
