@@ -62,7 +62,7 @@ flowchart LR
 ## Quick start
 
 ```bash
-git clone --recurse-submodules <this repository>
+git clone --recurse-submodules https://github.com/AnnekeV/ameralik-freshwater-paper.git
 cd ameralik-freshwater-paper
 # 1. download the Zenodo archive and unpack it so that data/ and models/ are filled (see Data)
 # 2. Python environment for the Python figures
