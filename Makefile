@@ -32,9 +32,6 @@ figures-python:
 	mkdir -p $(FIG)
 	# Agg = the non-interactive backend the notebook used; a screen backend changes the layout
 	MPLBACKEND=Agg AMERALIK_DATA=$(DATA) $(PYTHON) src/figures/fig03_forcing.py
-	# Fig. 10: the script joins Q1-Q4.pdf in the folder it is run from
-	cd $(DATA)/external/conceptual_panels && $(PYTHON) $(CURDIR)/src/figures/fig10_conceptual.py
-	mv $(DATA)/external/conceptual_panels/Q1-Q4_grid.pdf $(FIG)/fig10_conceptual.pdf
 
 model:
 	mkdir -p $(MODELS_DIR)

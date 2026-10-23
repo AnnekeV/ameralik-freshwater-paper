@@ -89,7 +89,7 @@ for i = 1:length(target_depths)
     Smin = min(obs_S_filtered(closest_idx_obs(i), :), [], 'omitnan');
     Smax = max(obs_S_filtered(closest_idx_obs(i), :), [], 'omitnan');
 
-    fprintf('Obser: Depth %.1f m | T: %.1f–%.1f °C | S: %.2f–%.2f PSU\n', ...
+    fprintf('Obser: Depth %.1f m | T: %.1f–%.1f °C | S: %.2f–%.2f\n', ...
         target_depths(i), Tmin, Tmax, Smin, Smax);
 
     % Model (exclude first 10 points for spin-up)
@@ -99,7 +99,7 @@ for i = 1:length(target_depths)
     Smin = min(s1.S(closest_idx_mod(i), 10:end), [], 'omitnan');
     Smax = max(s1.S(closest_idx_mod(i), 10:end), [], 'omitnan');
 
-    fprintf('Model: Depth %.1f m | T: %.1f–%.1f °C | S: %.2f–%.2f PSU\n', ...
+    fprintf('Model: Depth %.1f m | T: %.1f–%.1f °C | S: %.2f–%.2f\n', ...
         target_depths(i), Tmin, Tmax, Smin, Smax);
 end
 %% ONE FIGURE WITH THREE TILES: TEMPERATURE, SALINITY, DENSITY

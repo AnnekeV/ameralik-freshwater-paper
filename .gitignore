@@ -11,6 +11,9 @@
 !/reports/figures/fig02_model_schematic.pdf
 /reports/checks/*.png
 
+# GSW toolbox, if copied into external/gsw (see README)
+/external/gsw/
+
 # OS / editor / Python
 .DS_Store
 *.asv

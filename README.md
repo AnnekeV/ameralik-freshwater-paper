@@ -68,11 +68,13 @@ cd ameralik-freshwater-paper
 # 2. Python environment for the Python figures
 conda env create -f environment.yml && conda activate ameralik-paper
 # 3. all figures -> reports/figures/
-make figures            # needs MATLAB (R2025b used) for the model figures
+make figures            # needs MATLAB for the model figures (see below)
 ```
 
+- **MATLAB.** Tested with R2025b and R2026a; other recent versions should also work. If `matlab` is not on your PATH (usual on macOS), give its location, e.g. `make figures MATLAB=/Applications/MATLAB_R2025b.app/bin/matlab`.
+
 - `make model` re-runs the six model runs (about 20 s each) into `models/`. The result is identical to the archived runs.
-- MATLAB also needs the [GSW (TEOS-10) toolbox](https://www.teos-10.org), version 3.06. Put it in `external/gsw`, or point the environment variable `GSW_DIR` to it.
+- **GSW.** MATLAB also needs the [GSW (TEOS-10) toolbox](https://www.teos-10.org), version 3.06 (tested with 3.06.12). Use the folder that contains the `gsw_*.m` files and the `library/` subfolder (in some downloads this is the `Toolbox/` subfolder). Either copy that folder to `external/gsw` (ignored by git), or point `GSW_DIR` to it, e.g. `GSW_DIR=~/Documents/MATLAB/gsw/Toolbox make figures`.
 
 ## Repository layout
 
@@ -145,7 +147,6 @@ Third-party data, cite the original source:
 | 7 | Cumulative freshwater budget, 0–50 and 50–200 m | `make figures-matlab` (`fig07_fig08_figS5_fw_budget.m`) |
 | 8 | Monthly net freshwater export to the shelf | `make figures-matlab` (`fig07_fig08_figS5_fw_budget.m`) |
 | 9 | Model skill (r, RMSE, bias) per depth range and run | `make figures-matlab` (`fig09_skill_metrics.m`) |
-| 10 | Conceptual seasonal cycle | `make figures-python` (`fig10_conceptual.py`, joins four hand-drawn panels) |
 | S2 | Density, upper 50 m, Kb = 10⁻³ | `make figures-matlab` (`fig06_figS2_S4_density.m`) |
 | S3 | Density, upper 50 m, Kb = 10⁻⁴ | `make figures-matlab` (`fig06_figS2_S4_density.m`) |
 | S4 | Density, full depth, Kb = 10⁻⁴ | `make figures-matlab` (`fig06_figS2_S4_density.m`) |
@@ -153,7 +154,7 @@ Third-party data, cite the original source:
 | S6 | T and S profiles, summer 2018 | `make figures-matlab` (`figS6_figS7_summer_profiles.m`) |
 | S7 | T and S profiles, summer 2019 | `make figures-matlab` (`figS6_figS7_summer_profiles.m`) |
 
-Not reproducible from code: Fig. 1 (map made in QGIS), Fig. 2 (schematic drawn in Illustrator), Fig. 6 (finished by hand in Illustrator from `fig06_density_deep_Kb1e-03.pdf`), and Fig. S1 (two Sentinel-2 images, 10 March 2018 and 2 March 2019, placed side by side). Fig. 2 is in `reports/figures/`; the finished Figs. 1, 6 and S1 are in the Zenodo archive (large images are kept out of git).
+Not reproducible from code: Fig. 1 (map made in QGIS), Fig. 2 (schematic drawn in Illustrator), Fig. 6 (finished by hand in Illustrator from `fig06_density_deep_Kb1e-03.pdf`), Fig. 10 (conceptual seasonal cycle, four hand-drawn panels), and Fig. S1 (two Sentinel-2 images, 10 March 2018 and 2 March 2019, placed side by side). Fig. 2 is in `reports/figures/`; the finished Figs. 1, 6 and S1 are in the Zenodo archive (large images are kept out of git).
 
 
 
