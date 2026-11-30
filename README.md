@@ -147,12 +147,12 @@ Third-party data, cite the original source:
 | 7 | Cumulative freshwater budget, 0–50 and 50–200 m | `make figures-matlab` (`fig07_fig08_figS5_fw_budget.m`) |
 | 8 | Monthly net freshwater export to the shelf | `make figures-matlab` (`fig07_fig08_figS5_fw_budget.m`) |
 | 9 | Model skill (r, RMSE, bias) per depth range and run | `make figures-matlab` (`fig09_skill_metrics.m`) |
-| S2 | Density, upper 50 m, Kb = 10⁻³ | `make figures-matlab` (`fig06_figS2_S4_density.m`) |
-| S3 | Density, upper 50 m, Kb = 10⁻⁴ | `make figures-matlab` (`fig06_figS2_S4_density.m`) |
-| S4 | Density, full depth, Kb = 10⁻⁴ | `make figures-matlab` (`fig06_figS2_S4_density.m`) |
-| S5 | Monthly shelf import and export | `make figures-matlab` (`fig07_fig08_figS5_fw_budget.m`) |
-| S6 | T and S profiles, summer 2018 | `make figures-matlab` (`figS6_figS7_summer_profiles.m`) |
-| S7 | T and S profiles, summer 2019 | `make figures-matlab` (`figS6_figS7_summer_profiles.m`) |
+| S2 | T and S profiles, summer 2018 | `make figures-matlab` (`figS6_figS7_summer_profiles.m`) |
+| S3 | T and S profiles, summer 2019 | `make figures-matlab` (`figS6_figS7_summer_profiles.m`) |
+| S4 | Monthly shelf import and export | `make figures-matlab` (`fig07_fig08_figS5_fw_budget.m`) |
+| S5 | Density, upper 50 m, Kb = 10⁻³ | `make figures-matlab` (`fig06_figS2_S4_density.m`) |
+| S6 | Density, upper 50 m, Kb = 10⁻⁴ | `make figures-matlab` (`fig06_figS2_S4_density.m`) |
+| S7 | Density, full depth, Kb = 10⁻⁴ | `make figures-matlab` (`fig06_figS2_S4_density.m`) |
 
 Not reproducible from code: Fig. 1 (map made in QGIS), Fig. 2 (schematic drawn in Illustrator), Fig. 6 (finished by hand in Illustrator from `fig06_density_deep_Kb1e-03.pdf`), Fig. 10 (conceptual seasonal cycle, four hand-drawn panels), and Fig. S1 (two Sentinel-2 images, 10 March 2018 and 2 March 2019, placed side by side). Fig. 2 is in `reports/figures/`; the finished Figs. 1, 6 and S1 are in the Zenodo archive (large images are kept out of git).
 
