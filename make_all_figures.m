@@ -16,7 +16,7 @@
 %   Out:   reports/figures/fig04_... to figS7_... (file name = printed figure number)
 %
 %   Assumptions:  model runs and data as archived on Zenodo (see README.md).
-%   Dependencies: MATLAB R2025b, GSW-TEOS10 3.06, FjordRPM tag ameralik-paper-v1
+%   Dependencies: MATLAB R2025b, GSW-TEOS10 3.06, FjordRPM (external/fjordrpm; the figures only use plotting_code/cmocean.m)
 %                 (external/fjordrpm), all found by src/paths.m.
 %   See also: PATHS, src/figures/, Makefile (Python figures: make figures-python)
 

@@ -54,7 +54,7 @@ if ~exist(p.figures, 'dir'), mkdir(p.figures); end
 fjordrpm = fullfile(p.repo, 'external', 'fjordrpm');
 if ~exist(fullfile(fjordrpm, 'simulation_code', 'run_model.m'), 'file')
     error('paths:fjordrpm', ['FjordRPM not found in %s.\nRun: git submodule update --init ' ...
-        '(model version: tag ameralik-paper-v1 of github.com/AnnekeV/fjordrpm_Ameralik).'], fjordrpm);
+        '(model version: github.com/fjord-mix/fjordrpm, see README.md, Model version).'], fjordrpm);
 end
 
 gsw = firstExisting('GSW_DIR', fullfile(p.repo, 'external', 'gsw'), 'gsw_SA_from_SP.m', ...

@@ -24,7 +24,7 @@
 %                 time step 0.005 d; output daily; river water T = 0 degC, S = 0;
 %                 runoff interpolated linearly from monthly values to the
 %                 hourly air-temperature times.
-%   Dependencies: FjordRPM (external/fjordrpm, tag ameralik-paper-v1), GSW 3.06.
+%   Dependencies: FjordRPM (external/fjordrpm; see README.md, Model version), GSW 3.06.
 %   See also: PARAMETERS_AMERALIK, RUN_MODEL, CALCULATEDENSITY
 %
 %% =========================================================

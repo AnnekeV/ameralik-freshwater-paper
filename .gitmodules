@@ -1,4 +1,4 @@
 [submodule "external/fjordrpm"]
 	path = external/fjordrpm
-	url = https://github.com/AnnekeV/fjordrpm_Ameralik.git
-	branch = ameralik-paper
+	url = https://github.com/fjord-mix/fjordrpm.git
+	branch = main

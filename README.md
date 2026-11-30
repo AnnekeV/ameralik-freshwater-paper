@@ -115,13 +115,17 @@ If something is missing, `src/paths.m` and `src/paths.py` stop with a message sa
 
 ## Model version
 
-`external/fjordrpm` is the fork [AnnekeV/fjordrpm_Ameralik](https://github.com/AnnekeV/fjordrpm_Ameralik), tag `ameralik-paper-v1`. It is upstream [fjord-mix/fjordrpm](https://github.com/fjord-mix/fjordrpm) (`main`, after v1.0) plus these changes in `simulation_code/`, on which the paper's results depend:
+`external/fjordrpm` is [fjord-mix/fjordrpm](https://github.com/fjord-mix/fjordrpm) at commit `0571ce6` (`main`, 2025-12-09): after the surface-forcing merge (pull request #47) and before the tracer work. This is a placeholder until the next FjordRPM release, which will include surface forcing but no tracers; the submodule will then point to that release tag. <!-- TODO (AV): re-pin to the release tag when published -->
 
-- `get_mixing_fluxes.m`: the Richardson-number mixing term is applied for `Ri >= 0` (upstream: `Ri > 0`). Because negative Ri is set to 0 first, statically unstable interfaces get the full K0 + Kb.
-- `bin_forcings.m`, `bin_shelf_profiles.m`: depths are sorted before interpolation (the GF3 profiles are stored from bottom to top).
+**The archived model runs were made with an earlier version**, a fork of FjordRPM (`AnnekeV/fjordrpm_Ameralik`, commit `1f93473`, not published). It differed from upstream in `simulation_code/`:
+
+- `get_mixing_fluxes.m`: the Richardson-number mixing term is applied for `Ri >= 0` (upstream, also at `0571ce6`: `Ri > 0`). Because negative Ri is set to 0 first, statically unstable interfaces get the full K0 + Kb.
+- `bin_forcings.m`, `bin_shelf_profiles.m`: depths are sorted before interpolation (upstream now does this too).
 - A passive tracer and extra output (`s.t`, `s.Ri`), which do not affect temperature or salinity.
 
-Note: `run_ameralik_sweep.m` passes `'nearest'` as interpolation method to `bin_shelf_profiles`. That function always interpolates with `pchip`, using nearest-neighbour only outside the measured depth range, so the paper runs used `pchip`.
+The figures use FjordRPM only for `plotting_code/cmocean.m`, so they do not depend on the model version. Re-running `make model` with `0571ce6` has not been checked against the archived runs, and because of the `Ri` difference it is not expected to reproduce them exactly.
+
+Note: `run_ameralik_sweep.m` passes `'nearest'` as a fifth argument to `bin_shelf_profiles`. In the fork that function always interpolated with `pchip` (nearest-neighbour only outside the measured depth range), so the paper runs used `pchip`. Upstream `bin_shelf_profiles` takes four arguments, so the sweep needs that argument removed to run with `0571ce6`. <!-- TODO (AV): decide -->
 
 ## Data
 
