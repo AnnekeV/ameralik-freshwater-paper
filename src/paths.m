@@ -14,7 +14,8 @@ function p = paths()
 %          Model runs: $AMERALIK_MODELS, else <repo>/models. Figures: $AMERALIK_FIGURES,
 %          else <repo>/reports/figures. GSW: $GSW_DIR, else <repo>/external/gsw.
 %   Out:   struct with repo, data, models, figures, checks; stops with a message saying
-%          where to get anything that is missing. Never calls savepath.
+%          where to get anything that is missing. Never calls savepath. Sets the figure
+%          theme to light for the current MATLAB session (not saved).
 %
 %   p = paths() returns a struct with fields
 %     repo     repository root
@@ -34,6 +35,15 @@ function p = paths()
 %   Nothing is saved to the MATLAB path permanently (no savepath).
 
 zenodo = 'the Zenodo record listed in README.md';
+
+% Light figure theme for this MATLAB session. From R2025a the figure theme follows the
+% operating system, and in dark mode exported figures get a black background, so the
+% figures would depend on the time of day. Older versions have no themes (nothing to do).
+try
+    s = settings;
+    s.matlab.appearance.figure.GraphicsTheme.TemporaryValue = 'light';
+catch
+end
 
 p.repo    = fileparts(fileparts(mfilename('fullpath')));
 p.data    = firstExisting('AMERALIK_DATA', fullfile(p.repo, 'data'), ...
