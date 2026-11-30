@@ -56,9 +56,10 @@ FIGURES = Path(os.environ["AMERALIK_FIGURES"]).expanduser() if os.environ.get("A
     else REPO / "reports" / "figures"
 FIGURES.mkdir(parents=True, exist_ok=True)
 
-# The DMI air temperature is not in the Zenodo record (third-party data): see README.md.
-DMI_HINT = ("Download the hourly data of DMI station 4250 (Nuuk) from the Danish Meteorological "
-            "Institute and put 425000.csv and symbols_dmi.csv in <data>/external/DMI/ (see README.md).")
+# The raw DMI station file is not in the Zenodo record; its 2018-2019 air temperature is (processed/).
+DMI_HINT = ("The air temperature of DMI station 4250 (Nuuk) is in the Zenodo record as "
+            "processed/dmi_4250_nuuk_air_temperature_2018_2019.csv; or put the raw DMI files "
+            "425000.csv and symbols_dmi.csv in <data>/external/DMI/ (see README.md).")
 
 
 def raw(kind):

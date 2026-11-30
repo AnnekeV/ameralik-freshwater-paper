@@ -99,15 +99,27 @@ load(fullfile(saveFolder, 'Ameralik_AM5.mat'));
 mask1819 = @(time) (year(time) == 2018 | year(time) == 2019);
 
 %% --- Air temperature forcing --------------------------------------------
-file_dmi = fullfile(pth.data, 'external', 'DMI', '425000.csv');
-assert(isfile(file_dmi), 'sweep:noDMI', ['Missing %s. The DMI air temperature is not in the ' ...
-    'Zenodo record: download the hourly data of DMI station 4250 (Nuuk) and put 425000.csv ' ...
-    'in <data>/external/DMI/ (see README.md).'], file_dmi);
-T_temp = readtable(file_dmi, ...
-    'Delimiter', ';', 'ReadVariableNames', true, 'VariableNamingRule', 'preserve');
-T_temp.Properties.VariableNames{'Hour(utc)'} = 'Hour_utc';
-T_temp.Properties.VariableNames{'101'}       = 'temperature';
-T_temp.time = datetime(T_temp.Year, T_temp.Month, T_temp.Day, T_temp.Hour_utc, 0, 0);
+% DMI station 4250 (Nuuk), hourly, UTC. Raw station file if present, else the processed
+% 2018-2019 subset that is in the Zenodo record (made and checked against these runs by
+% src/preprocessing/prep04_air_temperature_dmi.m; both give identical numbers).
+file_dmi  = fullfile(pth.data, 'external', 'DMI', '425000.csv');
+file_proc = fullfile(pth.data, 'processed', 'dmi_4250_nuuk_air_temperature_2018_2019.csv');
+if isfile(file_dmi)
+    fprintf('Air temperature: raw DMI file %s\n', file_dmi);
+    T_temp = readtable(file_dmi, ...
+        'Delimiter', ';', 'ReadVariableNames', true, 'VariableNamingRule', 'preserve');
+    T_temp.Properties.VariableNames{'Hour(utc)'} = 'Hour_utc';
+    T_temp.Properties.VariableNames{'101'}       = 'temperature';
+    T_temp.time = datetime(T_temp.Year, T_temp.Month, T_temp.Day, T_temp.Hour_utc, 0, 0);
+elseif isfile(file_proc)
+    fprintf('Air temperature: processed file %s\n', file_proc);
+    T_temp = readtable(file_proc, 'CommentStyle', '#', 'VariableNamingRule', 'preserve');
+    T_temp.time        = T_temp.time_utc;
+    T_temp.temperature = T_temp.air_temperature_degC;
+else
+    error('sweep:noDMI', ['No air temperature: neither %s nor %s exists. The processed file is ' ...
+        'in the Zenodo record; see README.md.'], file_proc, file_dmi);
+end
 T_temp = T_temp(mask1819(T_temp.time), :);
 
 f.tsurf = datenum(T_temp.time).';

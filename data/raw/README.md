@@ -8,4 +8,4 @@ The files in `data/interim` and `data/processed` were made from these raw data s
 | AM5 CTD casts 2013–2022 (`DataAM5-1.csv`) | Greenland Ecosystem Monitoring / GCRC | `interim/Ameralik_AM5.mat` (prep02, prep03) | this folder (`data/raw/`) |
 | Ameralik catchment outlines (ice basin, tundra basin), drawn in QGIS | this study; ice basins after Mankoff et al. (2020) | `processed/runoff_2026-05/*.csv` (outside this repo); the outlines are in the Zenodo record, `external/catchments/` | – |
 | RACMO2.3p2 runoff, 5.5 km and 1 km, with masks | IMAU, Utrecht University (Noël et al.) | `processed/runoff_2026-05/*.csv` (outside this repo) | – |
-| DMI station 4250 (Nuuk) air temperature | Danish Meteorological Institute | used as is: `external/DMI/425000.csv` | – |
+| DMI station 4250 (Nuuk) air temperature (`425000.csv`, `symbols_dmi.csv`) | Danish Meteorological Institute | `processed/dmi_4250_nuuk_air_temperature_2018_2019.csv` (prep04); optional: if `external/DMI/425000.csv` exists, the code reads it directly | `<data>/external/DMI/` |

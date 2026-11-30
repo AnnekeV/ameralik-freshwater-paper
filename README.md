@@ -64,8 +64,7 @@ flowchart LR
 ```bash
 git clone --recurse-submodules https://github.com/AnnekeV/ameralik-freshwater-paper.git
 cd ameralik-freshwater-paper
-# 1. download the Zenodo archive and unpack it so that data/ and models/ are filled (see Data),
-#    and add the DMI air temperature, which is not in the archive (see Data)
+# 1. download the Zenodo archive and unpack it so that data/ and models/ are filled (see Data)
 # 2. Python environment for the Python figures
 conda env create -f environment.yml && conda activate ameralik-paper
 # 3. all figures -> reports/figures/
@@ -84,7 +83,7 @@ The layout follows [Cookiecutter Data Science](https://cookiecutter-data-science
 
 ```
 data/            not in git; from Zenodo
-  external/      files used as they are: DMI station data (download it yourself), catchment outlines, Fig. 10 panels
+  external/      files used as they are: catchment outlines, Fig. 10 panels (raw DMI station data optional, see Data)
   interim/       Ameralik_AM5.mat (AM5 observations), CTDs/ (GF3 shelf profiles), catchment masks
   processed/     monthly runoff into Ameralik: runoff_2025-11/ (used by the paper), runoff_2026-05/
   raw/           (empty) where the raw data comes from: see data/raw/README.md
@@ -112,7 +111,7 @@ make_all_figures.m, Makefile, environment*.yml
 | MATLAB | `MATLAB=` (make only) | `matlab` | |
 | raw CTD data, preprocessing only | `AMERALIK_RAW_OBS` | `data/raw/obs` | folder exists |
 
-If something is missing, `src/paths.m` and `src/paths.py` stop with a message saying where to get it. `make -k figures` keeps going with the MATLAB figures if Fig. 3 fails (for example without the DMI file). Extra MATLAB commands can be run before each script with `MATLAB_PRE`, e.g. `make figures MATLAB_PRE="set(groot,'DefaultFigureVisible','off');"`.
+If something is missing, `src/paths.m` and `src/paths.py` stop with a message saying where to get it. `make -k figures` keeps going with the MATLAB figures if Fig. 3 fails. Extra MATLAB commands can be run before each script with `MATLAB_PRE`, e.g. `make figures MATLAB_PRE="set(groot,'DefaultFigureVisible','off');"`.
 
 ## Model version
 
@@ -127,9 +126,9 @@ Note: `run_ameralik_sweep.m` passes `'nearest'` as interpolation method to `bin_
 ## Data
 
 <!-- TODO: Zenodo DOI once uploaded -->
-Zenodo archive: *to be added*. It contains `data/` and `models/` as used here, except the DMI air temperature.
+Zenodo archive: *to be added*. It contains `data/` and `models/` as used here; of the DMI station data only the processed air temperature (below).
 
-**DMI air temperature (not in the archive).** Needed by Fig. 3 and `make model` only. Download the hourly data of DMI station 4250 (Nuuk) from the Danish Meteorological Institute and put `425000.csv` and `symbols_dmi.csv` in `data/external/DMI/`. <!-- TODO (AV): exact download route / URL and access date -->
+**DMI air temperature.** Fig. 3 and `make model` use the hourly air temperature of DMI station 4250 (Nuuk). The archive holds the 2018–2019 subset, `data/processed/dmi_4250_nuuk_air_temperature_2018_2019.csv`, made from the raw station file by `src/preprocessing/prep04_air_temperature_dmi.m` and identical to the forcing of the archived runs. If the raw files `425000.csv` and `symbols_dmi.csv` are in `data/external/DMI/` (from the Danish Meteorological Institute), the code uses those instead; both give the same numbers. <!-- TODO (AV): exact DMI download route / URL and access date; check DMI terms for redistributing the subset -->
 
 **Runoff: two RACMO versions.**
 - The paper's runs used runoff made in November 2025 (`runoff_2025-11`). It is the default, and re-running the model with it gives the archived runs exactly.

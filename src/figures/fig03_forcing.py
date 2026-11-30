@@ -28,26 +28,35 @@ from cmaps import dict_colors_FW
 from paths import DATA, FIGURES, need, DMI_HINT
 
 # --- notebook cell 3 ---
-file_DMI = need(DATA / 'external/DMI/425000.csv', DMI_HINT)
-file_symbols_dmi = need(DATA / 'external/DMI/symbols_dmi.csv', DMI_HINT)
+# DMI station 4250 (Nuuk), hourly, UTC. Raw station file if present, else the processed
+# 2018-2019 subset in the Zenodo record (src/preprocessing/prep04_air_temperature_dmi.m;
+# same numbers, and the figure comes out byte-identical either way).
+file_DMI = DATA / 'external/DMI/425000.csv'
+file_DMI_processed = DATA / 'processed/dmi_4250_nuuk_air_temperature_2018_2019.csv'
+if file_DMI.is_file():
+    file_symbols_dmi = need(DATA / 'external/DMI/symbols_dmi.csv', DMI_HINT)
 
-df_dmi = pd.read_csv(file_DMI, delimiter=';')
-df_symbols_dmi = pd.read_csv(file_symbols_dmi, index_col=None)
+    df_dmi = pd.read_csv(file_DMI, delimiter=';')
+    df_symbols_dmi = pd.read_csv(file_symbols_dmi, index_col=None)
 
-# map symbol codes to descriptions number, variable to dict
-symbol_dict = pd.Series(df_symbols_dmi.variable.values,index=df_symbols_dmi.number).to_dict()
-df_dmi = df_dmi.rename(columns=symbol_dict)
-df_dmi["date"] = pd.to_datetime(df_dmi[['Year', 'Month', 'Day', 'hour']])
+    # map symbol codes to descriptions number, variable to dict
+    symbol_dict = pd.Series(df_symbols_dmi.variable.values,index=df_symbols_dmi.number).to_dict()
+    df_dmi = df_dmi.rename(columns=symbol_dict)
+    df_dmi["date"] = pd.to_datetime(df_dmi[['Year', 'Month', 'Day', 'hour']])
 
-non_nan_cols = []
-for col in df_dmi.columns:
-    col_str = f"{col}"
-    if not "nan" in col_str:
-        non_nan_cols.append(col_str)
-df_dmi = df_dmi[non_nan_cols]
-df_dmi = df_dmi.set_index('date')
-df_dmi_long = df_dmi.copy()
-ds_dmi = df_dmi_long.to_xarray()
+    non_nan_cols = []
+    for col in df_dmi.columns:
+        col_str = f"{col}"
+        if not "nan" in col_str:
+            non_nan_cols.append(col_str)
+    df_dmi = df_dmi[non_nan_cols]
+    df_dmi = df_dmi.set_index('date')
+    df_dmi_long = df_dmi.copy()
+    ds_dmi = df_dmi_long.to_xarray()
+else:
+    df_dmi = pd.read_csv(need(file_DMI_processed, DMI_HINT), comment='#', parse_dates=['time_utc'])
+    df_dmi = df_dmi.rename(columns={'time_utc': 'date', 'air_temperature_degC': 'temperature'})
+    ds_dmi = df_dmi.set_index('date').to_xarray()
 
 # --- notebook cell 6 ---
 # open ds_2018.rename_vars({v: clean_name(v) for v in ds_2018.variables}).to_netcdf(directory / 'data/interim/CTDs/GF3_2018.nc')
