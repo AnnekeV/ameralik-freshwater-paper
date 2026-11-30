@@ -186,6 +186,4 @@ Not reproducible from code: Fig. 1 (map made in QGIS), Fig. 2 (schematic drawn i
 
 The code in this repository is under the BSD 3-Clause licence (`LICENSE`), the same as FjordRPM. The data and model runs in the Zenodo record have their own licence (stated there); third-party data keep the terms of their source (see Data).
 
-## Known limitations
 
-- The 2025-11 runoff is available only as a monthly total, so Fig. 3 (panel d) shows the 2026-05 runoff by source, not the runoff the model used.
