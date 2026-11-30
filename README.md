@@ -30,7 +30,7 @@ flowchart LR
     subgraph PREP["Preprocessing (src/preprocessing)"]
         P1["prep01 shelf profiles"]
         P2["prep02-03 AM5 profiles"]
-        P3["prep04-05 runoff per catchment"]
+        P3["runoff per catchment (made outside this repo)"]
     end
     subgraph IN["Model inputs (data/, Zenodo)"]
         I1["shelf forcing"]
@@ -110,7 +110,7 @@ make_all_figures.m, Makefile, environment*.yml
 | figure output | `AMERALIK_FIGURES` | `./reports/figures` | created if missing |
 | GSW toolbox | `GSW_DIR` | `./external/gsw` | `gsw_SA_from_SP.m` exists |
 | MATLAB | `MATLAB=` (make only) | `matlab` | |
-| raw data, preprocessing only | `AMERALIK_RAW_OBS`, `AMERALIK_RAW_RACMO`, `AMERALIK_CATCHMENTS` | `data/raw/obs`, `data/raw/racmo`, `data/external/catchments` | folder exists |
+| raw CTD data, preprocessing only | `AMERALIK_RAW_OBS` | `data/raw/obs` | folder exists |
 
 If something is missing, `src/paths.m` and `src/paths.py` stop with a message saying where to get it. `make -k figures` keeps going with the MATLAB figures if Fig. 3 fails (for example without the DMI file). Extra MATLAB commands can be run before each script with `MATLAB_PRE`, e.g. `make figures MATLAB_PRE="set(groot,'DefaultFigureVisible','off');"`.
 
@@ -137,7 +137,7 @@ Zenodo archive: *to be added*. It contains `data/` and `models/` as used here, e
 - Try the newer version with `make model RUNOFF=2026-05` and then `make figures-matlab RUNOFF=2026-05`. The output goes to `models/runoff_2026-05/` and `reports/figures/runoff_2026-05/`.
 - Of the 2025-11 version only the monthly total survives; it is recovered from the runs by `src/preprocessing/prep00_runoff_used_in_runs.m`.
 
-**From raw data to model inputs:** `src/preprocessing/` (see its README). Each step reproduces the archived input exactly, except the split by source of the 2025-11 runoff.
+**From raw data to model inputs:** `src/preprocessing/` (see its README) covers the CTD inputs and the recovery of the 2025-11 runoff; each step reproduces the archived input exactly. The runoff per catchment (`runoff_2026-05/`) was made from RACMO2.3p2 outside this repository and is archived as is.
 
 Third-party data, cite the original source:
 

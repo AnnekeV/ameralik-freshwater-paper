@@ -10,20 +10,14 @@ You only need these to rebuild the model inputs from the raw third-party data. T
 | 1 | `prep01_shelf_profiles_gf3.py` | Shelf profiles outside the sill (station GF3) are the model's boundary forcing | `data/interim/CTDs/*.csv`, `GF3_2018_2019.nc` | identical |
 | 2 | `prep02_fjord_profiles_am5_clean.py` | Removes duplicate and rejected casts from the AM5 record | `data/interim/AM5_no_duplicates.csv` | identical |
 | 3 | `prep03_fjord_profiles_am5.m` | AM5 profiles on a 1 m grid: model start profile, and the observations every figure compares with | `data/interim/Ameralik_AM5.mat` | identical |
-| 4 | `prep04_catchment_masks.py` | Which 1 km RACMO cells drain into Ameralik, per source | `data/interim/ameralik_region_masks.nc` | identical |
-| 5a | `prep05a_runoff_2026-05_tundra_to_1km.py` | Puts RACMO tundra runoff (5.5 km) on the 1 km grid | 1 km tundra runoff (on the RACMO disk) | see its commit |
-| 5b | `prep05b_runoff_2026-05_ice_sheet_and_caps.py` | Joins the yearly 1 km RACMO files and splits ice sheet / ice caps | 1 km GrIS and GIC runoff (on the RACMO disk) | see its commit |
-| 5c | `prep05c_runoff_2026-05_catchment_sums.py` | Monthly runoff into Ameralik per source, newer RACMO version | `data/processed/runoff_2026-05/*.csv` | identical |
+
+**Runoff per catchment** (`data/processed/runoff_2026-05/*.csv`) was made outside this repository: 1 km RACMO2.3p2 runoff of the ice sheet and ice caps, plus tundra runoff regridded from 5.5 km, summed per month over the Ameralik catchment (outlines in the Zenodo record, `data/external/catchments/`) and converted to m³ s⁻¹. The CSVs are archived as is; Fig. 3 and `make model RUNOFF=2026-05` read them directly.
 
 Environments:
 - Steps 1–2: `environment-preprocessing-ctd.yml`.
-- Steps 4–5: `environment-preprocessing-racmo.yml`.
 - Steps 0 and 3: MATLAB with GSW.
 
-Where the raw data is found (environment variables; the defaults are AV's machine):
-- `AMERALIK_RAW_OBS`: CTD casts and station lists.
-- `AMERALIK_RAW_RACMO`: RACMO2.3p2 files.
-- `AMERALIK_CATCHMENTS`: catchment outlines.
+Where the raw data is found: `AMERALIK_RAW_OBS` (CTD casts and station lists), default `data/raw/obs`.
 
 `data/raw/README.md` says where each comes from.
 

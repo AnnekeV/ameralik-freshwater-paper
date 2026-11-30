@@ -13,7 +13,7 @@ environment variable or a folder inside this repository.
 
   data     AMERALIK_DATA     -> <repo>/data      (must contain interim/Ameralik_AM5.mat)
   figures  AMERALIK_FIGURES  -> <repo>/reports/figures
-  raw data (preprocessing only): AMERALIK_RAW_OBS, AMERALIK_RAW_RACMO -> <data>/raw/<kind>
+  raw CTD data (preprocessing only): AMERALIK_RAW_OBS -> <data>/raw/obs
 """
 
 import os
@@ -64,13 +64,11 @@ DMI_HINT = ("Download the hourly data of DMI station 4250 (Nuuk) from the Danish
 def raw(kind):
     """Root folder of the raw (third-party) data, only needed for src/preprocessing.
 
-    kind = "obs":   CTD casts and station lists (CTD/2018, CTD/2019); env var AMERALIK_RAW_OBS
-    kind = "racmo": RACMO2.3p2 runoff and masks (RACMO2.3p2/...);    env var AMERALIK_RAW_RACMO
-    Default: <data>/raw/obs or <data>/raw/racmo. See data/raw/README.md for the sources.
+    kind = "obs": CTD casts and station lists (CTD/2018, CTD/2019); env var AMERALIK_RAW_OBS
+    Default: <data>/raw/obs. See data/raw/README.md for the sources.
     """
     options = {
         "obs": ("AMERALIK_RAW_OBS", "raw CTD data (Greenland Ecosystem Monitoring, MarineBasis Nuuk)"),
-        "racmo": ("AMERALIK_RAW_RACMO", "RACMO2.3p2 runoff (IMAU, Utrecht University)"),
     }
     env_var, what = options[kind]
     d = Path(os.environ[env_var]).expanduser() if os.environ.get(env_var) else DATA / "raw" / kind
