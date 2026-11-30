@@ -64,11 +64,13 @@ flowchart LR
 ```bash
 git clone --recurse-submodules https://github.com/AnnekeV/ameralik-freshwater-paper.git
 cd ameralik-freshwater-paper
-# 1. download the Zenodo archive and unpack it so that data/ and models/ are filled (see Data)
+# 1. download the Zenodo archive and unpack it so that data/ and models/ are filled (see Data),
+#    and add the DMI air temperature, which is not in the archive (see Data)
 # 2. Python environment for the Python figures
 conda env create -f environment.yml && conda activate ameralik-paper
 # 3. all figures -> reports/figures/
 make figures            # needs MATLAB for the model figures (see below)
+make fig04              # or one figure at a time (targets in the Figures table)
 ```
 
 - **MATLAB.** Tested with R2025b and R2026a; other recent versions should also work. If `matlab` is not on your PATH (usual on macOS), give its location, e.g. `make figures MATLAB=/Applications/MATLAB_R2025b.app/bin/matlab`.
@@ -82,7 +84,7 @@ The layout follows [Cookiecutter Data Science](https://cookiecutter-data-science
 
 ```
 data/            not in git; from Zenodo
-  external/      third-party files as used: DMI station data, Fig. 10 panels
+  external/      files used as they are: DMI station data (download it yourself), catchment outlines, Fig. 10 panels
   interim/       Ameralik_AM5.mat (AM5 observations), CTDs/ (GF3 shelf profiles), catchment masks
   processed/     monthly runoff into Ameralik: runoff_2025-11/ (used by the paper), runoff_2026-05/
   raw/           (empty) where the raw data comes from: see data/raw/README.md
@@ -99,10 +101,18 @@ reports/
 make_all_figures.m, Makefile, environment*.yml
 ```
 
-**Paths.** No script contains a machine-specific path.
-- `src/paths.m` and `src/paths.py` look for the data in `$AMERALIK_DATA`, then `./data`.
-- They look for the model runs in `$AMERALIK_MODELS`, then `./models`.
-- If something is missing, they stop with a message saying where to get it.
+**Paths.** No script contains a machine-specific path. Everything is found through an environment variable, or else inside this repository:
+
+| What | Environment variable (or `make` variable) | Default | Checked by |
+|---|---|---|---|
+| data | `AMERALIK_DATA` (`DATA=`) | `./data` | `interim/Ameralik_AM5.mat` exists |
+| model runs | `AMERALIK_MODELS` (`MODELS=`) | `./models` | warning if no `ameralik_combined_*.mat` |
+| figure output | `AMERALIK_FIGURES` | `./reports/figures` | created if missing |
+| GSW toolbox | `GSW_DIR` | `./external/gsw` | `gsw_SA_from_SP.m` exists |
+| MATLAB | `MATLAB=` (make only) | `matlab` | |
+| raw data, preprocessing only | `AMERALIK_RAW_OBS`, `AMERALIK_RAW_RACMO`, `AMERALIK_CATCHMENTS` | `data/raw/obs`, `data/raw/racmo`, `data/external/catchments` | folder exists |
+
+If something is missing, `src/paths.m` and `src/paths.py` stop with a message saying where to get it. `make -k figures` keeps going with the MATLAB figures if Fig. 3 fails (for example without the DMI file). Extra MATLAB commands can be run before each script with `MATLAB_PRE`, e.g. `make figures MATLAB_PRE="set(groot,'DefaultFigureVisible','off');"`.
 
 ## Model version
 
@@ -117,7 +127,9 @@ Note: `run_ameralik_sweep.m` passes `'nearest'` as interpolation method to `bin_
 ## Data
 
 <!-- TODO: Zenodo DOI once uploaded -->
-Zenodo archive: *to be added*. It contains `data/` and `models/` as used here.
+Zenodo archive: *to be added*. It contains `data/` and `models/` as used here, except the DMI air temperature.
+
+**DMI air temperature (not in the archive).** Needed by Fig. 3 and `make model` only. Download the hourly data of DMI station 4250 (Nuuk) from the Danish Meteorological Institute and put `425000.csv` and `symbols_dmi.csv` in `data/external/DMI/`. <!-- TODO (AV): exact download route / URL and access date -->
 
 **Runoff: two RACMO versions.**
 - The paper's runs used runoff made in November 2025 (`runoff_2025-11`). It is the default, and re-running the model with it gives the archived runs exactly.
@@ -141,18 +153,20 @@ Third-party data, cite the original source:
 
 | Figure | What it shows | How to reproduce |
 |---|---|---|
-| 3 | Model forcing: shelf T and S, air temperature, runoff | `make figures-python` (`fig03_forcing.py`) |
-| 4 | Freshwater content per depth range, model vs AM5 | `make figures-matlab` (`fig04_fw_content.m`) |
-| 5 | Temperature and salinity at fixed depths, model vs AM5 | `make figures-matlab` (`fig05_ts_timeseries.m`) |
-| 7 | Cumulative freshwater budget, 0–50 and 50–200 m | `make figures-matlab` (`fig07_fig08_figS5_fw_budget.m`) |
-| 8 | Monthly net freshwater export to the shelf | `make figures-matlab` (`fig07_fig08_figS5_fw_budget.m`) |
-| 9 | Model skill (r, RMSE, bias) per depth range and run | `make figures-matlab` (`fig09_skill_metrics.m`) |
-| S2 | T and S profiles, summer 2018 | `make figures-matlab` (`figS6_figS7_summer_profiles.m`) |
-| S3 | T and S profiles, summer 2019 | `make figures-matlab` (`figS6_figS7_summer_profiles.m`) |
-| S4 | Monthly shelf import and export | `make figures-matlab` (`fig07_fig08_figS5_fw_budget.m`) |
-| S5 | Density, upper 50 m, Kb = 10⁻³ | `make figures-matlab` (`fig06_figS2_S4_density.m`) |
-| S6 | Density, upper 50 m, Kb = 10⁻⁴ | `make figures-matlab` (`fig06_figS2_S4_density.m`) |
-| S7 | Density, full depth, Kb = 10⁻⁴ | `make figures-matlab` (`fig06_figS2_S4_density.m`) |
+| 3 | Model forcing: shelf T and S, air temperature, runoff | `make fig03` → `fig03_forcing.png` (`fig03_forcing.py`) |
+| 4 | Freshwater content per depth range, model vs AM5 | `make fig04` → `fig04_fw_content.pdf` |
+| 5 | Temperature and salinity at fixed depths, model vs AM5 | `make fig05` → `fig05_ts_timeseries.pdf` |
+| 7 | Cumulative freshwater budget, 0–50 and 50–200 m | `make fig07` → `fig07_fw_budget_cumulative.pdf` (`fig07_fig08_figS5_fw_budget.m`) |
+| 8 | Monthly net freshwater export to the shelf | `make fig07` → `fig08_fw_shelf_export_monthly_net.pdf` |
+| 9 | Model skill (r, RMSE, bias) per depth range and run | `make fig09` → `fig09_skill_metrics.pdf` |
+| S2 | T and S profiles, summer 2018 | `make figS6` → `figS6_summer_profiles_2018.png` (`figS6_figS7_summer_profiles.m`) |
+| S3 | T and S profiles, summer 2019 | `make figS7` → `figS7_summer_profiles_2019.png` |
+| S4 | Monthly shelf import and export | `make fig07` → `figS5_fw_shelf_export_monthly_components.pdf` |
+| S5 | Density, upper 50 m, Kb = 10⁻³ | `make fig06` → `figS2_density_50m_Kb1e-03.pdf` (`fig06_figS2_S4_density.m`) |
+| S6 | Density, upper 50 m, Kb = 10⁻⁴ | `make fig06` → `figS3_density_50m_Kb1e-04.pdf` |
+| S7 | Density, full depth, Kb = 10⁻⁴ | `make fig06` → `figS4_density_deep_Kb1e-04.pdf` |
+
+`make` targets and output files are named after the scripts, which keep the old supplement numbers; the first column is the number in the paper. `make figures` makes all of them.
 
 Not reproducible from code: Fig. 1 (map made in QGIS), Fig. 2 (schematic drawn in Illustrator), Fig. 6 (finished by hand in Illustrator from `fig06_density_deep_Kb1e-03.pdf`), Fig. 10 (conceptual seasonal cycle, four hand-drawn panels), and Fig. S1 (two Sentinel-2 images, 10 March 2018 and 2 March 2019, placed side by side). Fig. 2 is in `reports/figures/`; the finished Figs. 1, 6 and S1 are in the Zenodo archive (large images are kept out of git).
 

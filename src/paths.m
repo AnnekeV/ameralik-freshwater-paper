@@ -8,12 +8,11 @@ function p = paths()
 %   Author:       Anneke Vries (ORCID 0000-0001-9970-1189), anneke.vries@nioz.nl
 %   Affiliations: University of Edinburgh; NIOZ Royal Netherlands Institute for
 %                 Sea Research; Utrecht University (IMAU)
-%   Last worked on: 2026-10-21
+%   Last worked on: 2026-11-30
 %
 %   Aim:   no script contains a machine-specific path. Data: $AMERALIK_DATA, else <repo>/data.
 %          Model runs: $AMERALIK_MODELS, else <repo>/models. Figures: $AMERALIK_FIGURES,
-%          else <repo>/reports/figures. GSW: $GSW_DIR, else <repo>/external/gsw, else
-%          ~/Documents/gsw_matlab_v3_06_16.
+%          else <repo>/reports/figures. GSW: $GSW_DIR, else <repo>/external/gsw.
 %   Out:   struct with repo, data, models, figures, checks; stops with a message saying
 %          where to get anything that is missing. Never calls savepath.
 %
@@ -26,16 +25,19 @@ function p = paths()
 %   and adds to the MATLAB path: src/helpers, the FjordRPM model code
 %   (external/fjordrpm/simulation_code + plotting_code) and the GSW toolbox.
 %
-%   Folders are found in this order (first that exists wins):
-%     data    env var AMERALIK_DATA   -> <repo>/data
+%   Folders are found in this order (first one that holds the named file wins):
+%     data    env var AMERALIK_DATA   -> <repo>/data           (interim/Ameralik_AM5.mat)
 %     models  env var AMERALIK_MODELS -> <repo>/models
-%     GSW     env var GSW_DIR         -> <repo>/external/gsw -> ~/Documents/gsw_matlab_v3_06_16
+%     GSW     env var GSW_DIR         -> <repo>/external/gsw   (gsw_SA_from_SP.m)
+%   A file is checked, not just a non-empty folder: a fresh clone already has
+%   data/raw/README.md, so "not empty" would accept a data folder without data.
 %   Nothing is saved to the MATLAB path permanently (no savepath).
 
 zenodo = 'the Zenodo record listed in README.md';
 
 p.repo    = fileparts(fileparts(mfilename('fullpath')));
-p.data    = firstExisting('AMERALIK_DATA',   fullfile(p.repo, 'data'),   'data folder',    zenodo);
+p.data    = firstExisting('AMERALIK_DATA', fullfile(p.repo, 'data'), ...
+                          fullfile('interim', 'Ameralik_AM5.mat'), 'data folder', zenodo);
 p.models  = fullfile(p.repo, 'models');
 if ~isempty(getenv('AMERALIK_MODELS')), p.models = getenv('AMERALIK_MODELS'); end
 if ~exist(p.models, 'dir'), mkdir(p.models); end
@@ -55,25 +57,30 @@ if ~exist(fullfile(fjordrpm, 'simulation_code', 'run_model.m'), 'file')
         '(model version: tag ameralik-paper-v1 of github.com/AnnekeV/fjordrpm_Ameralik).'], fjordrpm);
 end
 
-gsw = firstExisting('GSW_DIR', {fullfile(p.repo, 'external', 'gsw'), ...
-                    fullfile(char(java.lang.System.getProperty('user.home')), 'Documents', 'gsw_matlab_v3_06_16')}, ...
-                    'GSW (TEOS-10) toolbox', 'https://www.teos-10.org (version 3.06)');
+gsw = firstExisting('GSW_DIR', fullfile(p.repo, 'external', 'gsw'), 'gsw_SA_from_SP.m', ...
+                    'GSW (TEOS-10) toolbox', ['https://www.teos-10.org (version 3.06; use the folder ' ...
+                    'with the gsw_*.m files and library/, see README.md)']);
 
 addpath(fullfile(p.repo, 'src', 'helpers'), ...
         fullfile(fjordrpm, 'simulation_code'), fullfile(fjordrpm, 'plotting_code'), ...
         gsw, fullfile(gsw, 'library'));
 end
 
-function d = firstExisting(envVar, defaults, what, source)
+function d = firstExisting(envVar, defaults, sentinel, what, source)
+% First candidate folder (env var first, then defaults) that contains the file sentinel.
 if ischar(defaults), defaults = {defaults}; end
 candidates = defaults;
 if ~isempty(getenv(envVar)), candidates = [{getenv(envVar)}, candidates]; end
 for k = 1:numel(candidates)
-    if exist(candidates{k}, 'dir') && numel(dir(candidates{k})) > 2
+    if exist(fullfile(candidates{k}, sentinel), 'file')
         d = candidates{k};
         return
     end
+    if k == 1 && ~isempty(getenv(envVar))
+        warning('paths:envIgnored', '%s=%s does not contain %s; trying the next location.', ...
+                envVar, candidates{k}, sentinel);
+    end
 end
-error('paths:missing', 'No %s found. Looked in:\n  %s\nGet it from %s, or set %s.', ...
-      what, strjoin(candidates, '\n  '), source, envVar);
+error('paths:missing', 'No %s found: none of these contains %s:\n  %s\nGet it from %s, or set %s.', ...
+      what, sentinel, strjoin(candidates, '\n  '), source, envVar);
 end

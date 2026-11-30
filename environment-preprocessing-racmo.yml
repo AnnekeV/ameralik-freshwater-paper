@@ -1,4 +1,4 @@
-# Environment for the RACMO runoff preprocessing steps (src/preprocessing/prep04-prep06).
+# Environment for the RACMO runoff preprocessing steps (src/preprocessing/prep04, prep05a-c).
 # Same package versions as the environment that made the runoff CSVs.
 # Create:  conda env create -f environment-preprocessing-racmo.yml
 name: ameralik-prep-racmo
