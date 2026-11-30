@@ -14,9 +14,14 @@ pth = paths();   % data, model runs, output folders; sets the MATLAB path
 
 % Load model output
 load(fullfile(pth.models, 'ameralik_combined_Kb1e-03_C01e+05.mat'))
-s_vhigh = s;
+s_vhigh = s;  p_vhigh = p;
 load(fullfile(pth.models, 'ameralik_combined_Kb1e-04_C01e+05.mat'))
 s_high = s;
+% Below, p (of the Kb1e-04 run) and the time axis of s (also Kb1e-04) are used for both
+% runs, so both runs must share times and fjord geometry.
+assert(isequal(s_vhigh.t, s_high.t), 'fig07:time', 'The two runs have different time axes');
+assert(isequal([p_vhigh.W p_vhigh.L p_vhigh.N p_vhigh.sid], [p.W p.L p.N p.sid]), ...
+       'fig07:geometry', 'The two runs have different fjord geometry or time constants');
 
 colors     = colors_ameralik();
 fluxColors = colors.fluxColors;

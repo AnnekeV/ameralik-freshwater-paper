@@ -25,11 +25,11 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))          # src/
 sys.path.append(str(Path(__file__).resolve().parents[1] / 'helpers'))  # src/helpers/
 
 from cmaps import dict_colors_FW
-from paths import DATA, FIGURES
+from paths import DATA, FIGURES, need, DMI_HINT
 
 # --- notebook cell 3 ---
-file_DMI = DATA / 'external/DMI/425000.csv'
-file_symbols_dmi = DATA / 'external/DMI/symbols_dmi.csv'
+file_DMI = need(DATA / 'external/DMI/425000.csv', DMI_HINT)
+file_symbols_dmi = need(DATA / 'external/DMI/symbols_dmi.csv', DMI_HINT)
 
 df_dmi = pd.read_csv(file_DMI, delimiter=';')
 df_symbols_dmi = pd.read_csv(file_symbols_dmi, index_col=None)

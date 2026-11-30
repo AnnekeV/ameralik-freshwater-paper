@@ -1,4 +1,4 @@
-function b = compute_budget2(s, p, z_bnd, Sref)
+function b = compute_budget(s, p, z_bnd, Sref)
 %COMPUTE_BUDGET  (Ameralik paper helper)
 %   Project:      Seasonal freshwater dynamics in a Greenlandic land-terminating
 %                 glacial fjord revealed by observations paired with a
@@ -8,7 +8,12 @@ function b = compute_budget2(s, p, z_bnd, Sref)
 %                 Sea Research; Utrecht University (IMAU)
 %   Last worked on: 2026-01-05
 %   Aim:   freshwater, salt and heat budget of a depth box: river, shelf, vertical (mixing / convection) terms
-%   In -> Out: model output s, p, box depths, Sref -> struct b (m3/s)
+%   In -> Out: model output s, p, box depths, Sref -> struct b
+%   Units:  volume and freshwater fluxes m3/s; salt fluxes m3/s x salinity; heat
+%           terms W (J/s) and J. FW = volume x (Sref - S)/Sref.
+%   Sign:   every flux term is positive INTO the box (FW_river, FW_shelf, FW_top,
+%           FW_base, FW_sum). FW_to_shelf and FW_to_fjord are both positive magnitudes
+%           (out of the box towards the shelf, and into the box from the shelf).
 %
 %% compute_budget: builds freshwater, salt, heat budget terms into structure b
 % Inputs:
@@ -28,12 +33,12 @@ FW_box = sum(FW_layer(layers,:),1);
 FW_tendency = [diff(FW_box)./(p.sid*diff(s.t)),NaN]; % m3/s
 salt_layer = p.W*p.L*s.S.*s.H;
 salt_box = sum(salt_layer(layers,:),1);
-salt_tendency = [diff(salt_box)./(p.sid*diff(s.t)),NaN]; % m3/s
+salt_tendency = [diff(salt_box)./(p.sid*diff(s.t)),NaN]; % m3/s x salinity
 
 s.rho = calculateDensity(s.S, s.T);
 heat_layer = p.W*p.L.*s.H.*(s.T-Tf).*s.rho;
 b.heat_box = sum(heat_layer(layers,:),1);
-b.heat_tendency = [diff(b.heat_box)./(p.sid*diff(s.t)),NaN]; % m3/s
+b.heat_tendency = [diff(b.heat_box)./(p.sid*diff(s.t)),NaN]; % W (J/s)
 
 %% river fluxes (assumes river input has salinity 0)
 Q_river = sum(s.QVsurf(layers,:),1);

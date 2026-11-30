@@ -99,7 +99,11 @@ load(fullfile(saveFolder, 'Ameralik_AM5.mat'));
 mask1819 = @(time) (year(time) == 2018 | year(time) == 2019);
 
 %% --- Air temperature forcing --------------------------------------------
-T_temp = readtable(fullfile(pth.data, 'external', 'DMI', '425000.csv'), ...
+file_dmi = fullfile(pth.data, 'external', 'DMI', '425000.csv');
+assert(isfile(file_dmi), 'sweep:noDMI', ['Missing %s. The DMI air temperature is not in the ' ...
+    'Zenodo record: download the hourly data of DMI station 4250 (Nuuk) and put 425000.csv ' ...
+    'in <data>/external/DMI/ (see README.md).'], file_dmi);
+T_temp = readtable(file_dmi, ...
     'Delimiter', ';', 'ReadVariableNames', true, 'VariableNamingRule', 'preserve');
 T_temp.Properties.VariableNames{'Hour(utc)'} = 'Hour_utc';
 T_temp.Properties.VariableNames{'101'}       = 'temperature';
@@ -171,6 +175,11 @@ for k = 1:length(individual_profiles)
     f.Ss(:, k) = data.salinity;
     f.Ts(:, k) = data.potential_temperature;
     f.ts(k)    = datenum(datetime(data.datedatetime(1)));
+    % All casts are combined by column position and share the depth axis f.zs taken
+    % from the last cast below, so every cast must have the same pressure grid.
+    if k == 1, pressure_first = data.pressure(:); end
+    assert(isequal(data.pressure(:), pressure_first), 'sweep:shelfGrid', ...
+        'Shelf cast %s has a different pressure grid than the first cast', individual_profiles{k});
 end
 f.ts = [t_start,     f.ts,     t_end + 1];
 f.Ts = [f.Ts(:, 1), f.Ts, f.Ts(:, end)];
