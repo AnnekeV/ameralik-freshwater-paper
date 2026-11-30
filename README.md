@@ -132,7 +132,7 @@ Note: the paper runs passed `'nearest'` as a fifth argument to the fork's `bin_s
 <!-- TODO: Zenodo DOI once uploaded -->
 Zenodo archive: *to be added*. It contains `data/` and `models/` as used here; of the DMI station data only the processed air temperature (below).
 
-**DMI air temperature.** Fig. 3 and `make model` use the hourly air temperature of DMI station 4250 (Nuuk). The archive holds the 2018–2019 subset, `data/processed/dmi_4250_nuuk_air_temperature_2018_2019.csv`, made from the raw station file by `src/preprocessing/prep04_air_temperature_dmi.m` and identical to the forcing of the archived runs. If the raw files `425000.csv` and `symbols_dmi.csv` are in `data/external/DMI/` (from the Danish Meteorological Institute), the code uses those instead; both give the same numbers. <!-- TODO (AV): exact DMI download route / URL and access date; check DMI terms for redistributing the subset -->
+**DMI air temperature.** Fig. 3 and `make model` use the hourly air temperature of DMI station 4250 (Nuuk). The archive holds the 2018–2019 subset, `data/processed/dmi_4250_nuuk_air_temperature_2018_2019.csv`, made from the raw station file by `src/preprocessing/prep04_air_temperature_dmi.m` and identical to the forcing of the archived runs. If the raw files `425000.csv` and `symbols_dmi.csv` are in `data/external/DMI/` (from the Danish Meteorological Institute), the code uses those instead; both give the same numbers.
 
 **Runoff: two RACMO versions.**
 - The paper's runs used runoff made in November 2025 (`runoff_2025-11`). It is the default; with the FjordRPM fork the paper used, re-running the model with it gave the archived runs exactly (see Model version).
