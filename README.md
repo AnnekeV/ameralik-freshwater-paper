@@ -74,7 +74,7 @@ make fig04              # or one figure at a time (targets in the Figures table)
 
 - **MATLAB.** Tested with R2025b and R2026a; other recent versions should also work. If `matlab` is not on your PATH (usual on macOS), give its location, e.g. `make figures MATLAB=/Applications/MATLAB_R2025b.app/bin/matlab`.
 
-- `make model` re-runs the six model runs (about 20 s each) into `models/`. The result is identical to the archived runs.
+- `make model` re-runs the six model runs (about 20 s each) into `models/`. With the FjordRPM version in `external/fjordrpm` they are close to, but not identical with, the archived runs (see Model version).
 - **GSW.** MATLAB also needs the [GSW (TEOS-10) toolbox](https://www.teos-10.org), version 3.06 (tested with 3.06.12). Use the folder that contains the `gsw_*.m` files and the `library/` subfolder (in some downloads this is the `Toolbox/` subfolder). Either copy that folder to `external/gsw` (ignored by git), or point `GSW_DIR` to it, e.g. `GSW_DIR=~/Documents/MATLAB/gsw/Toolbox make figures`.
 
 ## Repository layout
@@ -123,9 +123,9 @@ If something is missing, `src/paths.m` and `src/paths.py` stop with a message sa
 - `bin_forcings.m`, `bin_shelf_profiles.m`: depths are sorted before interpolation (upstream now does this too).
 - A passive tracer and extra output (`s.t`, `s.Ri`), which do not affect temperature or salinity.
 
-The figures use FjordRPM only for `plotting_code/cmocean.m`, so they do not depend on the model version. Re-running `make model` with `0571ce6` has not been checked against the archived runs, and because of the `Ri` difference it is not expected to reproduce them exactly.
+The figures use FjordRPM only for `plotting_code/cmocean.m`, so they do not depend on the model version. `make model` runs with `0571ce6`, but its runs are not identical to the archived ones: small differences for Kb = 10⁻⁴ and 10⁻³ m² s⁻¹, larger for Kb = 10⁻⁵ m² s⁻¹. The figures and numbers in the paper use the archived runs.
 
-Note: `run_ameralik_sweep.m` passes `'nearest'` as a fifth argument to `bin_shelf_profiles`. In the fork that function always interpolated with `pchip` (nearest-neighbour only outside the measured depth range), so the paper runs used `pchip`. Upstream `bin_shelf_profiles` takes four arguments, so the sweep needs that argument removed to run with `0571ce6`. <!-- TODO (AV): decide -->
+Note: the paper runs passed `'nearest'` as a fifth argument to the fork's `bin_shelf_profiles`, which ignored it: it always interpolated with `pchip` (nearest-neighbour only outside the measured depth range), as upstream does. The sweep now calls it with four arguments; with `0571ce6` this gives exactly the initial state (`a.T0`, `a.S0`) of all six archived runs.
 
 ## Data
 
@@ -135,7 +135,7 @@ Zenodo archive: *to be added*. It contains `data/` and `models/` as used here; o
 **DMI air temperature.** Fig. 3 and `make model` use the hourly air temperature of DMI station 4250 (Nuuk). The archive holds the 2018–2019 subset, `data/processed/dmi_4250_nuuk_air_temperature_2018_2019.csv`, made from the raw station file by `src/preprocessing/prep04_air_temperature_dmi.m` and identical to the forcing of the archived runs. If the raw files `425000.csv` and `symbols_dmi.csv` are in `data/external/DMI/` (from the Danish Meteorological Institute), the code uses those instead; both give the same numbers. <!-- TODO (AV): exact DMI download route / URL and access date; check DMI terms for redistributing the subset -->
 
 **Runoff: two RACMO versions.**
-- The paper's runs used runoff made in November 2025 (`runoff_2025-11`). It is the default, and re-running the model with it gives the archived runs exactly.
+- The paper's runs used runoff made in November 2025 (`runoff_2025-11`). It is the default; with the FjordRPM fork the paper used, re-running the model with it gave the archived runs exactly (see Model version).
 - Those CSVs were later replaced by a newer RACMO version (`runoff_2026-05`), which gives about 4% less runoff (summer lower, winter higher).
 - Try the newer version with `make model RUNOFF=2026-05` and then `make figures-matlab RUNOFF=2026-05`. The output goes to `models/runoff_2026-05/` and `reports/figures/runoff_2026-05/`.
 - Of the 2025-11 version only the monthly total survives; it is recovered from the runs by `src/preprocessing/prep00_runoff_used_in_runs.m`.

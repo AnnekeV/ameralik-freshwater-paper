@@ -203,7 +203,10 @@ f.tsg = t;
 f.Qsg = 0 * f.tsg;
 
 %% --- Initial conditions -------------------------------------------------
-[a.T0, a.S0] = bin_shelf_profiles(AM5.T_init, AM5.S_init, AM5.depths * -1, a.H0, 'nearest');
+% The paper runs passed a fifth argument 'nearest' to the fork's bin_shelf_profiles, which
+% ignored it (pchip inside the measured depths, nearest outside, as upstream does with four
+% arguments). Without it, upstream FjordRPM gives exactly the archived a.T0 and a.S0.
+[a.T0, a.S0] = bin_shelf_profiles(AM5.T_init, AM5.S_init, AM5.depths * -1, a.H0);
 a.I0 = 0 * a.H0;
 
 %% =========================================================
